@@ -1,7 +1,12 @@
 /* ================= BROTO — Loja Open Source ================= */
 const IMG = {
   gears:"images/gears.jpg", cubes:"images/cubes.jpg", pillars:"images/pillars.jpg",
-  frost:"images/frost.jpg", train:"images/train.jpg", terrain:"images/terrain.jpg"
+  frost:"images/frost.jpg", train:"images/train.jpg", terrain:"images/terrain.jpg",
+  minecraft:"images/minecraft.jpg", roblox:"images/roblox.jpg", freefire:"images/freefire.jpg",
+  gtav:"images/gtav.jpg", fortnite:"images/fortnite.jpg", runescape:"images/runescape.jpg",
+  tibia:"images/tibia.jpg", amongus:"images/amongus.jpg", lol:"images/lol.jpg",
+  pubg:"images/pubg.jpg", pokemongo:"images/pokemongo.jpg", candycrush:"images/candycrush.jpg",
+  valorant:"images/valorant.jpg", genshin:"images/genshin.jpg"
 };
 const IMG_LIST = Object.values(IMG);
 
@@ -90,7 +95,50 @@ let CATALOG = [
   features:["6 pistas inéditas completas","Atalhos secretos para veteranos","Funciona no multiplayer","Música sob licença CC"]},
  {id:"mod-cdda",title:"CDDA Graphics Overhaul",type:"mod",cat:"RPG & MMORPG",img:"terrain",pos:"40% 50%",size:120,license:"CC BY-SA",rating:4.4,downloads:150000,lang:"Mod",repo:"https://github.com/CleverRaven/Cataclysm-DDA",forGame:"Cataclysm: Dark Days Ahead",
   desc:"Pacote gráfico que deixa o Cataclysm muito mais bonito, com tiles novos para veículos, construções e criaturas.",
-  features:["Tiles novos para tudo no jogo","Mais fácil de enxergar o mundo","Performance continua ótima","Arte sob CC BY-SA"]}
+  features:["Tiles novos para tudo no jogo","Mais fácil de enxergar o mundo","Performance continua ótima","Arte sob CC BY-SA"]},
+ // ---------- GIGANTES FAMOSOS (capas reais) ----------
+ {id:"minecraft",title:"Minecraft",type:"game",cat:"Simulação",img:"minecraft",pos:"50% 50%",size:1800,license:"Comercial",rating:4.8,downloads:350000000,lang:"Java/C++",repo:"https://www.minecraft.net",
+  desc:"O jogo mais vendido de todos os tempos: construa, explore e sobreviva em mundos infinitos de blocos — no Criativo, na Sobrevivência ou com a galera no multiplayer.",
+  features:["Mundos infinitos gerados proceduralmente","Modo Sobrevivência, Criativo e Aventura","Multiplayer com servidores e Realms","Comunidade de mods gigante"]},
+ {id:"roblox",title:"Roblox",type:"game",cat:"Simulação",img:"roblox",pos:"50% 50%",size:1400,license:"Comercial",rating:4.5,downloads:2400000000,lang:"Lua",repo:"https://www.roblox.com",
+  desc:"Bilhões de mundos criados pelos próprios jogadores: obbies, simuladores, RPGs e minijogos novos toda hora numa plataforma gigante de criação.",
+  features:["Jogue milhões de experiências","Crie seus próprios mundos com Roblox Studio","Jogue com amigos em qualquer plataforma","Roupas, acessórios e eventos todo dia"]},
+ {id:"freefire",title:"Free Fire",type:"game",cat:"FPS & Ação",img:"freefire",pos:"50% 40%",size:1900,license:"Comercial",rating:4.4,downloads:1200000000,lang:"C++",repo:"https://ff.garena.com",
+  desc:"Battle royale mobile de 50 jogadores em partidas de 10 minutos: caia no mapa, looteie, monte seu squad e seja o último de pé rumo ao Booyah!",
+  features:["Partidas rápidas de 10 minutos","Modos ranqueados e de 4v4","Personagens com habilidades únicas","Guilda, skins e eventos toda semana"]},
+ {id:"gtav",title:"Grand Theft Auto V",type:"game",cat:"FPS & Ação",img:"gtav",pos:"50% 45%",size:110000,license:"Comercial",rating:4.9,downloads:215000000,lang:"C++ (RAGE)",repo:"https://www.rockstargames.com/games",
+  desc:"Los Santos inteira para explorar: três protagonistas, mundo aberto gigantesco, missões insanas e o GTA Online com milhões de jogadores.",
+  features:["Campanha com 3 protagonistas","Mundo aberto gigantesco e vivo","GTA Online com corridas e golpes","Atualizações constantes há uma década"]},
+ {id:"fortnite",title:"Fortnite",type:"game",cat:"FPS & Ação",img:"fortnite",pos:"50% 45%",size:34000,license:"Comercial",rating:4.6,downloads:650000000,lang:"C++ (Unreal)",repo:"https://www.fortnite.com",
+  desc:"Battle royale gigante com construção, eventos ao vivo e crossovers de toda a cultura pop: 100 jogadores caem, um só vence.",
+  features:["Battle Royale, Zero Build e Criativo","Eventos ao vivo com shows e histórias","Crossovers com filmes e séries","Temporadas com mapa novo toda hora"]},
+ {id:"runescape",title:"RuneScape",type:"game",cat:"RPG & MMORPG",img:"runescape",pos:"50% 45%",size:9000,license:"Comercial",rating:4.6,downloads:320000000,lang:"Java/C++",repo:"https://www.runescape.com",
+  desc:"O MMORPG clássico desde 2001: mundo aberto de fantasia em Gielinor, 23 habilidades para treinar, missões épicas e chefes lendários.",
+  features:["23+ habilidades para maximizar","Missões de história gigantescas","Chefes mundiais e raids em grupo","Old School RuneScape incluso na conta"]},
+ {id:"tibia",title:"Tibia",type:"game",cat:"RPG & MMORPG",img:"tibia",pos:"50% 45%",size:2600,license:"Comercial",rating:4.4,downloads:120000000,lang:"C++",repo:"https://www.tibia.com",
+  desc:"Um dos MMORPGs mais antigos em atividade: explore o continente de Tibia desde 1997, suba de nível, caça bosses e jogue com clãs inteiros.",
+  features:["4 vocações clássicas (Knight, Druid, Sorcerer, Monk)","Mundo aberto enorme desde 1997","Guerras de clãs e dominando cidades","PvP e PvE com caça em grupo"]},
+ {id:"amongus",title:"Among Us",type:"game",cat:"Estratégia",img:"amongus",pos:"50% 50%",size:350,license:"Comercial",rating:4.3,downloads:540000000,lang:"C# (Unity)",repo:"https://www.innersloth.com",
+  desc:"Tripulantes numa nave… e um impostor entre eles. Complete as tarefas, debata na reunião e expulse o sabotador antes que seja tarde.",
+  features:["Partidas sociais de dedução","Mapas: nave, base e skeld","Crossplay mobile, PC e console","Modos de jogo com papéis especiais"]},
+ {id:"lol",title:"League of Legends",type:"game",cat:"Estratégia",img:"lol",pos:"50% 45%",size:23000,license:"Comercial",rating:4.6,downloads:190000000,lang:"C++",repo:"https://www.leagueoflegends.com",
+  desc:"O MOBA mais jogado do planeta: escolha seu campeão entre mais de 160, destrua o Nexus inimigo e suba nas ranqueadas com seu time de 5.",
+  features:["Mais de 160 campeões únicos","Modo ranqueado competitivo global","Campeonatos mundiais gigantescos","Skins e eventos o ano todo"]},
+ {id:"pubg",title:"PUBG: Battlegrounds",type:"game",cat:"FPS & Ação",img:"pubg",pos:"50% 45%",size:47000,license:"Comercial",rating:4.4,downloads:1100000000,lang:"Unreal Engine",repo:"https://pubg.com",
+  desc:"O battle royale que popularizou o gênero: 100 jogadores numa ilha imensa, loot realista e tiroteios tensos até o último círculo.",
+  features:["100 jogadores por partida","Ilhas enormes com veículos e loot realista","Modos ranqueados solo, duo e squad","Versão mobile jogadíssima no Brasil"]},
+ {id:"pokemongo",title:"Pokémon GO",type:"game",cat:"RPG & MMORPG",img:"pokemongo",pos:"50% 45%",size:1300,license:"Comercial",rating:4.3,downloads:1000000000,lang:"C# (Unity)",repo:"https://pokemongo.com",
+  desc:"Saia de casa e capture Pokémon no mundo real com realidade aumentada: batalhe em ginásios, choque ovos e complete a Pokédex.",
+  features:["Realidade aumentada no celular","Batalhas em ginásios e reides","Dia Comunitário todo mês","Troca de Pokémon com amigos"]},
+ {id:"candycrush",title:"Candy Crush Saga",type:"game",cat:"Puzzle",img:"candycrush",pos:"50% 50%",size:450,license:"Comercial",rating:4.6,downloads:1100000000,lang:"C++",repo:"https://www.king.com",
+  desc:"O puzzle de combinar doces mais jogado do mundo: milhares de fases açucaradas, combos explosivos e açúcar para todo lado.",
+  features:["Mais de 15 mil fases","Combos e doces especiais explosivos","Eventos e missões diárias","Joga offline em qualquer celular"]},
+ {id:"valorant",title:"Valorant",type:"game",cat:"FPS & Ação",img:"valorant",pos:"50% 45%",size:22000,license:"Comercial",rating:4.5,downloads:85000000,lang:"Unreal Engine",repo:"https://playvalorant.com",
+  desc:"FPS tático 5v5 da Riot: agentes com habilidades únicas, mira cirúrgica e rounds onde cada bala decide a partida.",
+  features:["Agentes com habilidades únicas","Partidas ranqueadas competitivas","Mapas táticos pensados ao pixel","Liga profissional mundial"]},
+ {id:"genshin",title:"Genshin Impact",type:"game",cat:"RPG & MMORPG",img:"genshin",pos:"50% 45%",size:36000,license:"Comercial",rating:4.7,downloads:80000000,lang:"C# (Unity)",repo:"https://genshin.hoyoverse.com",
+  desc:"RPG de mundo aberto com visual anime: explore Teyvat inteiro, monte seu time de elementos e desvende os segredos dos Arcontes.",
+  features:["Mundo aberto gigante e bonito","Combate por reação elemental","Coop com amigos em chefes","Novas regiões a cada atualização"]}
 ];
 
 function safeGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -120,11 +168,11 @@ let currentPage = "home";
 let currentCat = "Todos";
 let currentDetailId = null;
 let heroIndex = 0;
-const FEATURED = ["mindustry","openmw","openttd"];
+const FEATURED = ["mindustry","minecraft","openmw","openttd"];
 const $ = s=>document.querySelector(s);
 const $$ = s=>[...document.querySelectorAll(s)];
 const byId = id=>CATALOG.find(x=>x.id===id);
-const fmtDL = n=> n>=1e6 ? (n/1e6).toFixed(1).replace(".0","")+"M" : n>=1e3 ? Math.round(n/1e3)+"k" : n;
+const fmtDL = n=> n>=1e9 ? (n/1e9).toFixed(1).replace(".0","")+"B" : n>=1e6 ? (n/1e6).toFixed(1).replace(".0","")+"M" : n>=1e3 ? Math.round(n/1e3)+"k" : n;
 const fmtSize = mb=> mb>=1024 ? (mb/1024).toFixed(1).replace(".0","")+" GB" : mb+" MB";
 const starsHTML = r=>"★".repeat(Math.round(r)) + `<span style="color:#cbd5c9">${"★".repeat(5-Math.round(r))}</span> ${r.toFixed(1)}`;
 function saveState(){
@@ -283,6 +331,7 @@ function renderLibrary(){
 }
 function renderUpdates(){
   const U = [
+    ["Broto v1.8.2 — Os gigantes chegaram (capas reais)","Hoje","Minecraft, Roblox, Free Fire, GTA V, Fortnite, RuneScape, Tibia, Among Us, League of Legends, PUBG, Pokémon GO, Candy Crush, Valorant e Genshin Impact entraram na loja com artes reais, nomes e descrições em português — os maiorais do mundo dos jogos, só pra enfeitar a Broto enquanto as versões open source não chegam.",["Catálogo","Capas"]],
     ["Broto v1.8.1 — Correção: o Broto abre mesmo com a pasta anterior travada","Hoje","Se a atualização travava no erro 'Access is denied' ao trocar os arquivos, esta versão resolve: o Broto tenta a instalação com calma e, se a pasta anterior estiver em uso (app aberto ou antivírus), abre direto da cópia temporária completa. Nenhuma janela de erro nesse caminho.",["Correção","Abertura"]],
     ["Broto v1.8.0 — Funções estilo Steam de verdade","Hoje","Barra superior agora preenche a tela de ponta a ponta (sem margens laterais) e a busca ocupa todo o espaço. Chegaram também: fila de downloads com velocidade e tempo restante, botão JOGAR com tempo de jogo e última sessão, conquistas por jogo, avaliações da comunidade com voto útil, prateleira Continuar Jogando, atividade dos amigos, coleções e ordenação na Biblioteca, gerenciador de espaço ocupado e sino de notificações.",["App Broto","Steam","Novidades"]],
     ["Broto v1.7.1 — Correções da página do jogo","Hoje","Primeira captura da página do jogo corrigida (aparecia quebrada), lista de recursos com marcador limpo e título sem duplicar entre a barra e a aba, aba alinhada ao conteúdo.",["Correção","Página do jogo"]],

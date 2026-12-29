@@ -4,6 +4,11 @@ Todas as atualizações da loja **Broto** (jogos & apps open source), da mais re
 
 ---
 
+## v1.8.2 — Os gigantes chegaram (capas reais) · 29 dez 2026
+- **14 jogos gigantes famosos** entraram no catálogo com imagem real, nome e descrição em português: Minecraft, Roblox, Free Fire, GTA V, Fortnite, RuneScape, Tibia, Among Us, League of Legends, PUBG: Battlegrounds, Pokémon GO, Candy Crush Saga, Valorant e Genshin Impact — downloads de milhões a bilhões, tamanhos reais e avaliações da comunidade como qualquer outro título da loja. Por enquanto é vitrine: capas e fichas para deixar a Broto com cara de loja gigante.
+- **Minecraft no carrossel de destaques** da tela inicial.
+- Contador de downloads agora mostra **B** (bilhões) para os gigantes.
+
 ## v1.8.1 — Correção: erro "Access is denied" ao abrir · 29 dez 2026
 - **Launcher robusto na atualização:** ao trocar os arquivos da versão anterior, o Broto agora tenta a troca com repetidas tentativas (aguarda liberações de antivírus/appcompat anterior) e, se a pasta antiga continuar travada, **abre direto da cópia temporária já extraída** — nada de janela de erro nesse caminho. Pastas temporárias/antigas esquecidas são limpas nas próximas aberturas.
 
