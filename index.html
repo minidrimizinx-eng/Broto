@@ -8,7 +8,6 @@
 <link rel="stylesheet" href="css/style.css"/>
 </head>
 <body data-theme="original">
-<body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
 <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
@@ -43,6 +42,13 @@
 <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"><path d="M20 13.2A8.5 8.5 0 1 1 10.8 4 6.8 6.8 0 0 0 20 13.2z"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="12" cy="8" r="6"/><polyline points="8.2 13 7 22 12 19 17 22 15.8 13"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+
 </defs>
 </svg>
 
@@ -74,7 +80,7 @@
     <div class="splash-meta"><span id="splashStatus">Semeando arquivos…</span><span id="splashPct">0%</span></div>
     <p class="splash-tip" id="splashTip">Dica: todo jogo aqui tem código aberto. Baixe e modifique à vontade.</p>
   </div>
-  <p class="splash-foot">BROTO v1.7.1 · FEITO COM CÓDIGO ABERTO</p>
+  <p class="splash-foot">BROTO v1.8.0 · FEITO COM CÓDIGO ABERTO</p>
 </div>
 
 <!-- ===== APP SHELL ===== -->
@@ -107,14 +113,14 @@
 
     <div class="side-user">
       <div class="avatar"><img class="avatar-img" src="images/sprout.png" alt=""/></div>
-      <div><strong>Visitante</strong><small>conta local · offline ok</small></div>
+      <div><strong>Visitante</strong><small id="userStatus">conta local · offline ok</small></div>
       <button class="icon-btn" id="settingsBtn" title="Configurações"><svg class="ic"><use href="#i-sliders"/></svg></button>
     </div>
-    <p class="side-foot">Broto v1.7.1 · verde por natureza</p>
+    <p class="side-foot">Broto v1.8.0 · verde por natureza</p>
   </aside>
 
   <!-- MAIN -->
-  <main class="main">
+  <div class="maincol">
     <div class="topwrap" id="topWrap">
     <header class="topbar">
       <span class="crumb" id="tbPage">descobrir</span>
@@ -131,6 +137,10 @@
         </div>
         <button class="chip-btn" id="topUpdatesBtn"><svg class="ic sm"><use href="#i-refresh"/></svg> Atualizações <span class="dot"></span></button>
         <button class="chip-btn" id="topLibBtn"><svg class="ic sm"><use href="#i-download"/></svg> Biblioteca <b id="topLibCount">0</b></button>
+        <div class="notif-wrap">
+          <button class="icon-btn notif-btn" id="notifBtn" title="Notificações"><svg class="ic"><use href="#i-bell"/></svg><span class="notif-badge hidden" id="notifBadge">0</span></button>
+          <div class="notif-panel hidden" id="notifPanel"></div>
+        </div>
         <button class="avatar-btn" title="Perfil"><img class="avatar-img" src="images/sprout.png" alt=""/></button>
         <div class="win-controls">
           <button class="win-btn" id="winMin" title="Minimizar"><svg class="ic sm"><use href="#i-minus"/></svg></button>
@@ -141,6 +151,7 @@
     </header>
     <div class="tabstrip" id="tabStrip"></div>
     </div>
+    <main class="main">
 
     <!-- ============ HOME / DESCOBRIR ============ -->
     <section class="page active" id="page-home">
@@ -166,6 +177,14 @@
         <span><svg class="ic sm"><use href="#i-download"/></svg> <b>Sem DRM</b> baixe e jogue offline</span>
         <span><svg class="ic sm"><use href="#i-puzzle"/></svg> <b>Mods livres</b> edite tudo</span>
         <span><svg class="ic sm"><use href="#i-tag"/></svg> <b>Grátis para sempre</b></span>
+      </div>
+
+      <div id="continueWrap" class="hidden">
+        <div class="section-head">
+          <div><h3>Continuar jogando</h3><p>Seus jogos recentes — um clique e de volta à ação</p></div>
+          <button class="link-btn" data-goto="library">Biblioteca →</button>
+        </div>
+        <div class="row-scroll" id="continueRow"></div>
       </div>
 
       <div class="section-head">
@@ -200,6 +219,11 @@
         <button class="link-btn" data-goto="games" data-cat="Leves">Leves →</button>
       </div>
       <div class="grid" id="smallGrid"></div>
+
+      <div class="section-head">
+        <div><h3>Atividade dos amigos</h3><p>O que a comunidade está jogando e conquistando</p></div>
+      </div>
+      <div class="friends-list" id="friendsRow"></div>
     </section>
 
     <!-- ============ JOGOS ============ -->
@@ -250,6 +274,19 @@
         <h2>Biblioteca</h2>
         <p>Tudo que você baixou. Clique em <b>Jogar</b> para abrir — no app .exe ele abre o jogo baixado.</p>
       </div>
+      <div class="lib-tools">
+        <div class="lib-collections" id="libCollections"></div>
+        <label class="lib-sort">Ordenar
+          <select id="libSort" class="sort-select">
+            <option value="recent">Mais recentes</option>
+            <option value="az">A–Z</option>
+            <option value="playtime">Tempo de jogo</option>
+            <option value="rating">Melhor avaliação</option>
+            <option value="size">Tamanho</option>
+          </select>
+        </label>
+      </div>
+      <div class="lib-storage" id="libStorage"></div>
       <div id="libraryWrap">
         <div class="empty big" id="libraryEmpty">
           <div class="empty-sprout"><img class="empty-sprout-img" src="images/sprout.png" alt=""/></div>
@@ -273,7 +310,7 @@
         <img src="images/gears.jpg" alt=""/>
         <div class="update-hero-body">
           <div>
-            <span class="pill-tag">Broto v1.7.1 disponível</span>
+            <span class="pill-tag">Broto v1.8.0 disponível</span>
             <h3>Abas de jogo, barra que segue você</h3>
             <p>Tema Original refeito no visual da Steam: fundo escuro azulado, cápsulas de jogo com selo verde de desconto, botões verdes e aba selecionada em azul. Branco e Noite continuam disponíveis.</p>
           </div>
@@ -338,6 +375,7 @@
           <p id="gMeta"></p>
         </div>
       </div>
+      <div id="gSummary" class="summary-strip hidden"></div>
       <div class="modal-body game-body">
         <div class="modal-main">
           <p id="gDesc" class="lead"></p>
@@ -345,10 +383,28 @@
           <ul id="gFeatures" class="features"></ul>
           <h4>Capturas</h4>
           <div class="shots" id="gShots"></div>
+          <h4>Conquistas <span class="ach-count" id="gAchCount"></span></h4>
+          <div class="ach-grid" id="gAch"></div>
+          <h4>Avaliações da comunidade</h4>
+          <div id="gReviews"></div>
+          <div class="review-form">
+            <textarea id="gReviewText" rows="3" placeholder="Escreva sua avaliação deste jogo… o que você achou? roda bem? vale o tempo?"></textarea>
+            <div class="review-form-row">
+              <select id="gReviewRate" class="sort-select">
+                <option value="5">Recomendo — ★★★★★</option>
+                <option value="4">Recomendo — ★★★★☆</option>
+                <option value="3">Neutro — ★★★☆☆</option>
+                <option value="1">Não recomendo — ★☆☆☆☆</option>
+              </select>
+              <button class="btn btn-primary" id="gReviewAdd"><svg class="ic sm"><use href="#i-tag"/></svg> Publicar avaliação</button>
+            </div>
+          </div>
         </div>
         <aside class="modal-side">
           <div class="g-price"><span class="disc-pill">-100%</span><span class="g-free">GRÁTIS</span></div>
           <button class="btn btn-primary wide-btn" id="gDownload"><svg class="ic"><use href="#i-download"/></svg> Baixar grátis</button>
+          <button class="btn play-big wide-btn hidden" id="gPlay"><svg class="ic"><use href="#i-play"/></svg> JOGAR</button>
+          <button class="btn btn-outline wide-btn hidden" id="gUninstall"><svg class="ic sm"><use href="#i-trash"/></svg> Desinstalar</button>
           <a class="btn btn-outline wide-btn" id="gRepo" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-code"/></svg> Ver código-fonte</a>
           <button class="btn btn-outline wide-btn" id="gWish"><svg class="ic"><use href="#i-heart"/></svg> Favoritar</button>
           <button class="btn btn-outline wide-btn" id="gMods"><svg class="ic"><use href="#i-puzzle"/></svg> Ver mods deste jogo</button>
@@ -361,7 +417,8 @@
       <span><svg class="ic sm"><use href="#i-sprout"/></svg> <b>broto.</b> — loja open source feita pela comunidade</span>
       <span>Código aberto · Sem DRM · Verde &amp; Branco</span>
     </footer>
-  </main>
+    </main>
+  </div>
 </div>
 
 <!-- ===== MODAL DE DETALHES ===== -->

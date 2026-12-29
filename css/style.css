@@ -601,3 +601,77 @@ body[data-theme="white"] .card:hover{box-shadow:0 14px 30px rgba(20,60,35,.16)}
 body[data-theme="original"] .card:hover{box-shadow:0 0 0 1px rgba(102,192,244,.55),0 16px 36px rgba(0,0,0,.45)}
 #gWish.on{color:#e5484d;border-color:#e5484d}
 #gWish.on .ic{fill:#e5484d}
+
+/* ============================================================
+   v1.8 — barra ponta a ponta + funções estilo Steam
+   ============================================================ */
+/* barra superior preenchendo a largura toda (sidebar ate a borda direita) */
+.maincol{min-width:0;width:100%}
+.topbar{padding:12px 18px}
+.searchbox{max-width:none}
+.tabstrip{padding:8px 18px 10px}
+body[data-theme="original"] .topwrap{background:#171a21}
+body[data-theme="original"] .topbar{background:transparent}
+/* sino de notificacoes */
+.notif-wrap{position:relative;-webkit-app-region:no-drag}
+.notif-btn{position:relative;width:38px;height:38px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line2);color:var(--ink);cursor:pointer;transition:border-color .15s}
+.notif-btn:hover{border-color:var(--green)}
+.notif-badge{position:absolute;top:-7px;right:-7px;min-width:18px;height:18px;padding:0 4px;background:#e5484d;color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center}
+.notif-panel{position:absolute;top:calc(100% + 10px);right:0;width:min(360px,86vw);background:var(--card);border:1px solid var(--line2);border-top:3px solid var(--green);box-shadow:0 22px 50px rgba(0,0,0,.45);z-index:120;animation:tabIn .25s ease both;max-height:420px;overflow-y:auto}
+.notif-head{padding:11px 14px;border-bottom:1px solid var(--line);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.notif-item{display:flex;gap:11px;padding:12px 14px;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.45}
+.notif-item:last-child{border-bottom:0}
+.notif-item .ic{color:var(--green);flex:none;margin-top:2px}
+.notif-item small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.notif-empty{padding:20px 14px;color:var(--muted);font-size:13.5px;text-align:center}
+/* continuar jogando */
+.cont-card .card-body p{font-size:12.5px}
+.cont-prog{height:6px;background:var(--line);margin:9px 0 11px}
+.cont-prog span{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--green-bright));transition:width .4s ease}
+.play-big{background:linear-gradient(90deg,#5aa510,#75b022);color:#fff;font-size:16px;letter-spacing:.08em;padding:13px}
+body[data-theme="original"] .play-big{background:linear-gradient(90deg,#5a8a1e,#7cb518);color:#fff}
+.play-big.playing{background:#e5484d}
+/* atividade dos amigos */
+.friends-list{display:grid;gap:8px;margin-bottom:8px}
+.friend-row{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--green);padding:10px 14px;cursor:pointer;transition:border-color .15s}
+.friend-row:hover{border-color:var(--green)}
+.friend-av{width:40px;height:40px;flex:none;display:grid;place-items:center;background:var(--green-dark);color:#fff;font-weight:800;font-size:16px}
+.friend-row strong{font-size:14.5px}
+.friend-row p{margin:0;font-size:12.5px;color:var(--muted)}
+.friend-row .mini-btn{margin-left:auto}
+/* biblioteca: colecoes + ordenacao + armazenamento */
+.lib-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0 10px}
+.lib-collections{display:flex;flex-wrap:wrap;gap:8px}
+.lib-chip{background:var(--card);border:1px solid var(--line2);color:var(--ink);padding:8px 13px;font-size:12.5px;font-weight:700;cursor:pointer;transition:.15s}
+.lib-chip:hover{border-color:var(--green)}
+.lib-chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.lib-chip b{opacity:.75;font-weight:800;margin-left:5px}
+.lib-sort{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.lib-storage{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);padding:10px 14px;margin-bottom:14px;font-size:13px;color:var(--muted)}
+.lib-storage strong{color:var(--ink)}
+.storage-bar{flex:1;height:8px;background:var(--line)}
+.storage-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--green-bright))}
+.lib-playtime{color:var(--green);font-weight:700}
+/* pagina do jogo: resumo, conquistas, avaliacoes */
+.summary-strip{display:flex;flex-wrap:wrap;gap:10px 26px;background:var(--green-dark);color:#eafff1;border:1px solid var(--line2);padding:13px 16px;margin-top:16px;font-size:13.5px}
+.summary-strip b{color:var(--green-bright)}
+.ach-count{color:var(--muted);font-size:13px;font-weight:700}
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;margin-bottom:18px}
+.ach{background:var(--card);border:1px solid var(--line2);border-top:3px solid var(--green);padding:12px;text-align:center}
+.ach .ic{width:26px;height:26px;color:var(--green)}
+.ach strong{display:block;font-size:13px;margin:7px 0 3px}
+.ach p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.4}
+.ach.locked{border-top-color:var(--line2);opacity:.55}
+.ach.locked .ic{color:var(--muted)}
+.review-item{background:var(--card);border:1px solid var(--line);padding:13px 15px;margin-bottom:9px}
+.review-item.mine{border-left:4px solid var(--green)}
+.review-head{display:flex;align-items:center;gap:9px;font-size:13px}
+.review-head .stars{color:var(--green)}
+.review-item p{margin:8px 0 10px;font-size:14px;line-height:1.55}
+.review-form{margin-top:6px;border:1px solid var(--line);background:var(--bg);padding:13px}
+.review-form textarea{width:100%;background:var(--card);border:1px solid var(--line2);color:var(--ink);padding:10px 12px;font-size:14px;resize:vertical;font-family:inherit;outline:0}
+.review-form textarea:focus{border-color:var(--green)}
+.review-form-row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;align-items:center}
+/* fila de downloads */
+.dl-queue-tag{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--line);color:var(--muted);padding:3px 8px}
+.dl-eta{color:var(--green);font-weight:700}

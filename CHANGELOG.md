@@ -4,6 +4,16 @@ Todas as atualizações da loja **Broto** (jogos & apps open source), da mais re
 
 ---
 
+## v1.8.0 — Funções estilo Steam & barra ponta a ponta · 29 dez 2026
+- **Barra superior de ponta a ponta:** a barra de busca/fechar agora preenche a largura inteira da janela (sem margens laterais) e a busca ocupa todo o espaço disponível.
+- **Fila de downloads:** vários downloads entram na fila e baixam um por vez, com velocidade (MB/s), tempo restante, posição na fila, pausar/continuar e cancelar — igual ao gerenciador da Steam.
+- **JOGAR de verdade:** botão verde grande na página do jogo abre a sessão, acumula tempo de jogo, registra a última vez jogada e mostra o resumo (tempo total, última sessão, conquistas). Status "jogando X" no seu perfil.
+- **Conquistas:** 6 por jogo (Primeiro Passo, De Olho, Explorador Verde, Dedicado, Veterano, Perfeccionista) com toast e notificação ao desbloquear.
+- **Avaliações da comunidade:** resenhas de outros jogadores, publicar a sua (salva no aparelho) e votar em "Útil".
+- **Continuar Jogando** na tela inicial (recentes com progresso de conquistas) e **Atividade dos amigos** com o que a comunidade está jogando/conquistando.
+- **Biblioteca organizada:** coleções (Todos, Favoritos, Instalados, Recentes, Já joguei), ordenação (recentes, A–Z, tempo de jogo, avaliação, tamanho), espaço ocupado total com barra de disco e tempo jogado em cada card.
+- **Notificações:** sino com contador no topo — downloads concluídos, conquistas, sessões e avisos do app.
+
 ## v1.7.1 — Correções da página do jogo · 29 dez 2026
 - **Capturas corrigidas:** a primeira imagem da página do jogo (e do modal) aparecia quebrada — agora usa a URL real da capa.
 - **Lista de recursos limpa:** marcador quadrado verde alinhado em cada item, sem fragmento solto na borda.

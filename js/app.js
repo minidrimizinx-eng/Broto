@@ -107,6 +107,14 @@ let bannerOn = safeGet("broto_banner")!=="0";
 let confirmOn = safeGet("broto_confirm")!=="0";
 let library = new Set(JSON.parse(safeGet("broto_library")||"[]"));
 let wishlist = new Set(JSON.parse(safeGet("broto_wish")||"[]"));
+let playtime = JSON.parse(safeGet("broto_playtime")||"{}");
+let lastPlayed = JSON.parse(safeGet("broto_lastplayed")||"{}");
+let opens = JSON.parse(safeGet("broto_opens")||"{}");
+let unlockedAch = new Set(JSON.parse(safeGet("broto_ach")||"[]"));
+let userReviews = JSON.parse(safeGet("broto_myreviews")||"{}");
+let helpfulVotes = new Set(JSON.parse(safeGet("broto_helpful")||"[]"));
+let notifs = JSON.parse(safeGet("broto_notifs")||"[]");
+let playingNow = null; // {id, mins}
 let downloads = {}; // id -> {pct,paused,done,timer}
 let currentPage = "home";
 let currentCat = "Todos";
@@ -122,6 +130,13 @@ const starsHTML = r=>"★".repeat(Math.round(r)) + `<span style="color:#cbd5c9">
 function saveState(){
   safeSet("broto_library", JSON.stringify([...library]));
   safeSet("broto_wish", JSON.stringify([...wishlist]));
+  safeSet("broto_playtime", JSON.stringify(playtime));
+  safeSet("broto_lastplayed", JSON.stringify(lastPlayed));
+  safeSet("broto_opens", JSON.stringify(opens));
+  safeSet("broto_ach", JSON.stringify([...unlockedAch]));
+  safeSet("broto_myreviews", JSON.stringify(userReviews));
+  safeSet("broto_helpful", JSON.stringify([...helpfulVotes]));
+  safeSet("broto_notifs", JSON.stringify(notifs));
 }
 
 /* ================= TOAST ================= */
@@ -165,7 +180,7 @@ function libCardHTML(item,i){
     <div class="card-body">
       <h4>${item.title}</h4>
       <p>${item.type==="mod" ? "Mod de "+(item.forGame||"jogo")+" · pronto para ativar" : item.desc}</p>
-      <div class="card-meta"><span class="stars">${starsHTML(item.rating)}</span><span>${item.cat}</span></div>
+      <div class="card-meta"><span class="stars">${starsHTML(item.rating)}</span><span>${item.cat}</span>${(playtime[item.id]||0)>0?`<span class="lib-playtime">${fmtPlaytime(playtime[item.id])} jogados</span>`:""}</div>
       <div class="card-actions">
         <button class="btn play-btn" data-play="${item.id}"><svg class="ic sm"><use href="#i-play"/></svg> ${item.type==="mod"?"Ativar mod":"Jogar / Abrir"}</button>
         <button class="btn uninstall-btn" data-uninstall="${item.id}"><svg class="ic sm"><use href="#i-x"/></svg> Remover</button>
@@ -203,6 +218,7 @@ function renderHome(){
     const n = c==="Leves" ? games.filter(x=>x.size<=60).length : games.filter(x=>x.cat===c).length;
     return `<button class="cat-chip" data-catgo="${c}"><span class="cat-ic"><svg class="ic lg"><use href="#i-${ic}"/></svg></span><strong>${c}</strong><small>${n} ${d}</small></button>`;
   }).join("");
+  renderContinue(); renderFriends();
 }
 
 /* ================= RENDER LISTAS ================= */
@@ -233,16 +249,41 @@ function renderGames(){
 function renderApps(){ $("#appsGrid").innerHTML = CATALOG.filter(x=>x.type==="app").map(cardHTML).join(""); }
 function renderMods(){ $("#modsGrid").innerHTML = CATALOG.filter(x=>x.type==="mod").map(cardHTML).join(""); }
 function renderLibrary(){
-  const list = CATALOG.filter(x=>library.has(x.id));
-  $("#libraryEmpty").classList.toggle("hidden", list.length>0);
+  const all = CATALOG.filter(x=>library.has(x.id));
+  const total = all.length;
+  const collN = id => id==="all" ? total
+    : id==="fav" ? all.filter(x=>wishlist.has(x.id)).length
+    : id==="recent" ? all.filter(x=>lastPlayed[x.id]).length
+    : id==="played" ? all.filter(x=>(playtime[x.id]||0)>0).length
+    : total;
+  const cc = $("#libCollections");
+  if(cc) cc.innerHTML = COLLECTIONS.map(([id,name])=>`<button class="lib-chip ${libCollection===id?'on':''}" data-coll="${id}">${name}<b>${collN(id)}</b></button>`).join("");
+  let list = [...all];
+  if(libCollection==="fav") list = list.filter(x=>wishlist.has(x.id));
+  else if(libCollection==="recent") list = list.filter(x=>lastPlayed[x.id]);
+  else if(libCollection==="played") list = list.filter(x=>(playtime[x.id]||0)>0);
+  if(libSortVal==="az") list.sort((a,b)=>a.title.localeCompare(b.title));
+  else if(libSortVal==="playtime") list.sort((a,b)=>(playtime[b.id]||0)-(playtime[a.id]||0));
+  else if(libSortVal==="rating") list.sort((a,b)=>b.rating-a.rating);
+  else if(libSortVal==="size") list.sort((a,b)=>b.size-a.size);
+  else list.sort((a,b)=>(lastPlayed[b.id]||0)-(lastPlayed[a.id]||0));
+  const allMB = all.reduce((sm,x)=>sm+x.size,0);
+  const stEl = $("#libStorage");
+  if(stEl) stEl.innerHTML = `<span><svg class="ic sm"><use href="#i-download"/></svg> <strong>${fmtSize(Math.round(allMB))}</strong> ocupados · ${total} ${total===1?"item":"itens"} instalados</span><div class="storage-bar"><span style="width:${Math.max(2,Math.min(100,allMB/(512*1024)*100))}%"></span></div><span>Disco Broto · 512 GB</span>`;
+  const empty = $("#libraryEmpty");
+  const h3 = empty ? empty.querySelector("h3") : null, pp = empty ? empty.querySelector("p") : null;
+  if(h3) h3.textContent = total===0 ? "Sua biblioteca está vazia" : "Nada nesta coleção";
+  if(pp) pp.textContent = total===0 ? "Baixe um jogo open source e ele brotará aqui." : "Jogue algo ou favorite um item para ele aparecer aqui.";
+  empty.classList.toggle("hidden", list.length>0);
   const grid = $("#libraryGrid");
   grid.classList.toggle("hidden", list.length===0);
   grid.innerHTML = list.map(libCardHTML).join("");
-  $("#libBadge").textContent = list.length;
-  $("#topLibCount").textContent = list.length;
+  $("#libBadge").textContent = total;
+  $("#topLibCount").textContent = total;
 }
 function renderUpdates(){
   const U = [
+    ["Broto v1.8.0 — Funções estilo Steam de verdade","Hoje","Barra superior agora preenche a tela de ponta a ponta (sem margens laterais) e a busca ocupa todo o espaço. Chegaram também: fila de downloads com velocidade e tempo restante, botão JOGAR com tempo de jogo e última sessão, conquistas por jogo, avaliações da comunidade com voto útil, prateleira Continuar Jogando, atividade dos amigos, coleções e ordenação na Biblioteca, gerenciador de espaço ocupado e sino de notificações.",["App Broto","Steam","Novidades"]],
     ["Broto v1.7.1 — Correções da página do jogo","Hoje","Primeira captura da página do jogo corrigida (aparecia quebrada), lista de recursos com marcador limpo e título sem duplicar entre a barra e a aba, aba alinhada ao conteúdo.",["Correção","Página do jogo"]],
     ["Broto v1.7.0 — Abas de jogo & brotinho nascendo","Hoje","A barra superior agora acompanha a rolagem (com sombra ao rolar), os jogos abrem em abas novas estilo navegador com botão voltar, e a abertura mostra o brotinho nascendo sobre fundo transparente — terra, caule, folhas e veinhas — junto da barra de carregamento. Reflexos e animações novos em cards, botões e capturas.",["App Broto","Abas","Animação"]],
     ["Broto v1.6.0 — Visual Steam de verdade","Hoje","O tema Original foi refeito no visual da Steam: fundo escuro azul-petróleo, barra de busca escura estilo Steam, destaque em carrossel com botões verdes, cápsulas de jogo com selo verde-limão e título em fonte leve. Os temas Todo Branco e Noite continuam nos ícones do topo.",["App Broto","Visual","Steam"]],
@@ -324,6 +365,8 @@ function updateGameButtons(){
   const w=wishlist.has(it.id);
   const gw=$("#gWish"); gw.classList.toggle("on", w);
   gw.innerHTML='<svg class="ic"><use href="#i-heart"/></svg> '+(w?"Favoritado":"Favoritar");
+  updatePlayButtons();
+  fillSummary(it);
 }
 function fillGamePage(it){
   if(!it) return;
@@ -339,10 +382,12 @@ function fillGamePage(it){
   $("#gRepo").href=it.repo;
   $("#gSpecs").innerHTML=[["Licença",it.license],["Tamanho",fmtSize(it.size)],["Categoria",it.cat],["Linguagem",it.lang],["Downloads",fmtDL(it.downloads)],["Avaliação","★ "+it.rating.toFixed(1)],["Plataforma","Windows · Linux · macOS"]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
   updateGameButtons();
+  fillGameExtras(it);
 }
 function openGameTab(id){
   const it=byId(id); if(!it) return;
   if(currentPage!=="game") lastPageBeforeGame=currentPage;
+  opens[id]=(opens[id]||0)+1; saveState(); checkAchievements(id);
   if(!gameTabs.includes(id)) gameTabs.push(id);
   activeGameTab=id;
   switchPage("game");
@@ -389,48 +434,96 @@ function openDetail(id){
 function closeDetail(){ $("#detailModal").classList.add("hidden"); document.body.style.overflow=""; }
 
 /* ================= DOWNLOADS (estilo Steam) ================= */
-function startDownload(id){
-  const it = byId(id); if(!it) return;
-  if(library.has(id)){ toast(`<b>${it.title}</b> já está na sua Biblioteca!`); switchPage("library"); return; }
-  if(downloads[id] && !downloads[id].done){ toast(`<b>${it.title}</b> já está baixando… veja o painel abaixo.`); return; }
-  downloads[id] = {pct:0, paused:false, done:false, speed:(2+Math.random()*5), timer:null};
-  $("#downloadDock").classList.remove("hidden");
-  $("#downloadDock").classList.remove("closed");
-  toast(`Baixando <b>${it.title}</b> (${fmtSize(it.size)}) — código-fonte incluso!`);
-  downloads[id].timer = setInterval(()=>{
-    const d = downloads[id]; if(!d) return;
+let dlTimer=null;
+function dlSpeedFor(it){ const dur=Math.max(5,Math.min(45,it.size/14)); return it.size/dur; }
+function fmtETA(d){
+  const it=byId(d.id); if(!it) return "—";
+  const rem=it.size*(1-d.pct/100), sp=d.speedNow||d.speedMBs||1;
+  const sec=Math.max(1,Math.round(rem/sp));
+  return sec<60 ? sec+"s" : Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");
+}
+function promoteNext(){
+  if(Object.values(downloads).some(d=>d.status==="active")) return;
+  const q=Object.keys(downloads).find(id=>downloads[id].status==="queued");
+  if(q){ downloads[q].status="active"; const it=byId(q); toast(`<svg class="ic sm"><use href="#i-download"/></svg> Fila: baixando <b>${it.title}</b> agora.`); }
+}
+function ensureDlTimer(){ if(dlTimer) return; dlTimer=setInterval(dlTick,220); }
+function dlTick(){
+  const act=Object.keys(downloads).find(id=>downloads[id].status==="active");
+  if(act){
+    const d=downloads[act], it=byId(act);
     if(!d.paused){
-      d.pct = Math.min(100, d.pct + d.speed*(0.7+Math.random()*0.7));
+      d.speedNow=d.speedMBs*(0.75+Math.random()*0.5);
+      d.pct=Math.min(100, d.pct + d.speedNow*0.22/it.size*100);
       if(d.pct>=100){
-        clearInterval(d.timer); d.done=true;
-        library.add(id); saveState();
-        it.downloads++;
+        d.status="done"; d.paused=false;
+        library.add(act); saveState(); it.downloads++;
+        pushNotif("i-download",`<b>${it.title}</b> instalado — pronto para jogar na Biblioteca.`);
         toast(`<b>${it.title}</b> instalado! Ele brotou na sua Biblioteca.`);
         refreshAllButtons();
+        promoteNext();
       }
     }
-    renderDock();
-  }, 220);
+  }
   renderDock();
+  if(!Object.values(downloads).some(d=>d.status!=="done")){ clearInterval(dlTimer); dlTimer=null; }
+}
+function startDownload(id){
+  const it=byId(id); if(!it) return;
+  if(library.has(id)){ toast(`<b>${it.title}</b> já está na sua Biblioteca!`); switchPage("library"); return; }
+  const ex=downloads[id];
+  if(ex && ex.status!=="done"){ toast(`<b>${it.title}</b> já está ${ex.status==="queued"?"na fila":"baixando"}… veja o painel abaixo.`); return; }
+  const busy=Object.values(downloads).some(d=>d.status==="active");
+  downloads[id]={id,pct:0,paused:false,status:busy?"queued":"active",speedMBs:dlSpeedFor(it),speedNow:0};
+  $("#downloadDock").classList.remove("hidden");
+  $("#downloadDock").classList.remove("closed");
+  toast(busy? `<b>${it.title}</b> entrou na fila de downloads.` : `Baixando <b>${it.title}</b> (${fmtSize(it.size)}) — código-fonte incluso!`);
+  ensureDlTimer(); renderDock();
+}
+function togglePause(id){
+  const d=downloads[id]; if(!d||d.status==="done") return;
+  d.paused=!d.paused; renderDock();
+}
+function cancelDownload(id){
+  const d=downloads[id]; if(!d) return;
+  const wasActive=d.status==="active";
+  delete downloads[id];
+  if(wasActive) promoteNext();
+  renderDock(); toast("Download cancelado.");
 }
 function renderDock(){
-  const ids = Object.keys(downloads);
-  const dock = $("#downloadDock");
+  const dock=$("#downloadDock"); if(!dock) return;
+  const ids=Object.keys(downloads);
   if(!ids.length){ dock.classList.add("hidden"); return; }
-  const active = ids.filter(id=>!downloads[id].done).length;
-  $("#dockSummary").textContent = active ? active+" baixando…" : "tudo pronto";
-  $("#dockList").innerHTML = ids.map(id=>{
+  dock.classList.remove("hidden");
+  const pending=ids.filter(id=>downloads[id].status!=="done");
+  const activeId=pending.find(id=>downloads[id].status==="active");
+  const queuedN=pending.filter(id=>downloads[id].status==="queued").length;
+  const parts=[];
+  if(activeId) parts.push("1 baixando");
+  if(queuedN) parts.push(queuedN+" na fila");
+  $("#dockSummary").textContent=parts.length? parts.join(" · ") : "tudo pronto";
+  const ordered=[...pending.filter(id=>id===activeId), ...pending.filter(id=>id!==activeId), ...ids.filter(id=>downloads[id].status==="done")];
+  const queueOrder=pending.filter(id=>downloads[id].status==="queued");
+  $("#dockList").innerHTML=ordered.map(id=>{
     const it=byId(id), d=downloads[id];
-    const mbDone = (it.size*d.pct/100).toFixed(it.size>=100?0:1);
+    const mbDone=(it.size*d.pct/100).toFixed(it.size>=100?0:1);
+    let meta, actions;
+    if(d.status==="done"){
+      meta="Na biblioteca";
+      actions=`<button class="mini-btn" data-play="${it.id}"><svg class="ic xs"><use href="#i-play"/></svg> Jogar</button><button class="mini-btn" data-closedl="${it.id}"><svg class="ic xs"><use href="#i-x"/></svg></button>`;
+    } else if(d.status==="queued"){
+      meta=`<span class="dl-queue-tag">Na fila · posição ${queueOrder.indexOf(id)+1}</span>`;
+      actions=`<button class="mini-btn" data-canceldl="${it.id}">Cancelar</button>`;
+    } else {
+      meta=d.paused? `Pausado · ${mbDone} / ${fmtSize(it.size)}` : `${mbDone} / ${fmtSize(it.size)} · <span class="dl-eta">${(d.speedNow||d.speedMBs).toFixed(1)} MB/s</span> · restam ${fmtETA(d)}`;
+      actions=`<button class="mini-btn" data-pausedl="${it.id}">${d.paused?'<svg class="ic xs"><use href="#i-play"/></svg> Continuar':'<svg class="ic xs"><use href="#i-pause"/></svg> Pausar'}</button><button class="mini-btn" data-canceldl="${it.id}">Cancelar</button>`;
+    }
+    const pctLabel=d.status==="done"?`<span class="dl-done"><svg class="ic xs"><use href="#i-check"/></svg> Concluído</span>`:`<span class="dl-pct">${Math.floor(d.pct)}%</span>`;
     return `<div class="dl-item">
-      <div class="dl-top"><strong>${it.title}</strong>
-      ${d.done?`<span class="dl-done"><svg class="ic xs"><use href="#i-check"/></svg> Concluído</span>`:`<span class="dl-pct">${Math.floor(d.pct)}%</span>`}</div>
+      <div class="dl-top"><strong>${it.title}</strong>${pctLabel}</div>
       <div class="dl-bar"><span style="width:${d.pct}%"></span></div>
-      <div class="dl-meta"><span>${d.done?"Na biblioteca":`${mbDone} / ${fmtSize(it.size)} · ${d.paused?"pausado":(8+d.speed*4).toFixed(0)+" MB/s"}`}</span>
-      <span class="dl-actions">
-        ${d.done?`<button class="mini-btn" data-play="${it.id}"><svg class="ic xs"><use href="#i-play"/></svg> Jogar</button><button class="mini-btn" data-closedl="${it.id}"><svg class="ic xs"><use href="#i-x"/></svg></button>`
-                :`<button class="mini-btn" data-pausedl="${it.id}">${d.paused?'<svg class="ic xs"><use href="#i-play"/></svg> Continuar':'<svg class="ic xs"><use href="#i-pause"/></svg> Pausar'}</button><button class="mini-btn" data-canceldl="${it.id}">Cancelar</button>`}
-      </span></div></div>`;
+      <div class="dl-meta"><span>${meta}</span><span class="dl-actions">${actions}</span></div></div>`;
   }).join("");
 }
 function refreshAllButtons(){
@@ -466,7 +559,9 @@ document.addEventListener("click", e=>{
   const gametab = e.target.closest("[data-gametab]");
   const shot = e.target.closest("[data-shot]");
   const uninstall = e.target.closest("[data-uninstall]");
+  const helpful = e.target.closest("[data-helpful]");
 
+  if(helpful){ const hk=helpful.dataset.helpful; if(helpfulVotes.has(hk)){helpfulVotes.delete(hk);}else{helpfulVotes.add(hk);} saveState(); if(activeGameTab) renderReviews(byId(activeGameTab)); return; }
   if(wish){
     e.stopPropagation();
     const id=wish.dataset.wish, it=byId(id);
@@ -479,10 +574,10 @@ document.addEventListener("click", e=>{
   if(gametab){ activeGameTab=gametab.dataset.gametab; switchPage("game"); fillGamePage(byId(activeGameTab)); renderGameTabs(); return; }
   if(code){ e.stopPropagation(); window.open(byId(code.dataset.code).repo,"_blank"); return; }
   if(dl){ e.stopPropagation(); startDownload(dl.dataset.download); return; }
-  if(pauseBtn){ const d=downloads[pauseBtn.dataset.pausedl]; if(d){d.paused=!d.paused; renderDock();} return; }
-  if(cancelBtn){ const id=cancelBtn.dataset.canceldl; if(downloads[id]?.timer)clearInterval(downloads[id].timer); delete downloads[id]; renderDock(); toast("Download cancelado."); return; }
+  if(pauseBtn){ togglePause(pauseBtn.dataset.pausedl); return; }
+  if(cancelBtn){ cancelDownload(cancelBtn.dataset.canceldl); return; }
   if(closeDl){ delete downloads[closeDl.dataset.closedl]; renderDock(); return; }
-  if(play){ const it=byId(play.dataset.play); toast(it.type==="mod"?`Mod <b>${it.title}</b> ativado! Boa jogatina `:`▶ Abrindo <b>${it.title}</b>… (no app .exe, o jogo baixado abre aqui)`); return; }
+  if(play){ launchGame(play.dataset.play); return; }
   if(uninstall){
     const id=uninstall.dataset.uninstall, it=byId(id);
     if(confirmOn && !uninstall.dataset.armed){
@@ -650,6 +745,238 @@ if(window.brotoDesktop){
 }
 
 /* ================= INIT ================= */
+/* ================= STEAM FEATURES (v1.8) ================= */
+let libCollection="all", libSortVal="recent";
+const COLLECTIONS=[["all","Todos"],["fav","Favoritos"],["installed","Instalados"],["recent","Recentes"],["played","Já joguei"]];
+const ACH_T=[
+ {k:"primeiro",n:"Primeiro Passo",d:"Jogue {g} pela primeira vez",ic:"i-sprout"},
+ {k:"visitante",n:"De Olho",d:"Abra a página de {g} 3 vezes",ic:"i-search"},
+ {k:"explorador",n:"Explorador Verde",d:"Jogue 10 minutos em {g}",ic:"i-flag"},
+ {k:"dedicado",n:"Dedicado",d:"Jogue 30 minutos em {g}",ic:"i-clock"},
+ {k:"veterano",n:"Veterano",d:"Jogue 60 minutos em {g}",ic:"i-trophy"},
+ {k:"perfeccionista",n:"Perfeccionista",d:"Desbloqueie todas as conquistas de {g}",ic:"i-check"},
+];
+const REVIEW_POOL=[
+ {a:"LunaDev",t:"Roda leve no meu PC fraco e o código é limpo demais. Já modifiquei duas coisas só de curioso.",r:5,h:132},
+ {a:"PixelVerde",t:"Projeto sério, comunidade ativa e atualizações constantes. Um dos melhores open source que já vi.",r:5,h:98},
+ {a:"SrBroto",t:"Baixei, joguei e fui ler o código depois. Aprendi mais assim do que em qualquer tutorial.",r:4,h:64},
+ {a:"GaelK",t:"Funciona offline, sem DRM e sem conta. Exatamente como software deveria ser.",r:5,h:87},
+ {a:"MikaTan",t:"Tradução e suporte ótimos. A comunidade responde rápido nos fóruns e nas issues.",r:4,h:41},
+ {a:"RafOpen",t:"Leve, estável e viciante. Recomendo pra qualquer PC, do mais fraco ao mais potente.",r:5,h:76},
+];
+const FRIENDS=[
+ {n:"Luna",g:"mindustry",s:"jogando agora · 42 min nesta sessão",a:"desbloqueou 'Lenda Verde'"},
+ {n:"Gael",g:"openttd",s:"jogou ontem · 1 h 20 min",a:"bateu 100 mil de lucro numa partida"},
+ {n:"Mika",g:"openmw",s:"jogando agora · 15 min",a:"desbloqueou 'Explorador Verde'"},
+ {n:"Raf",g:"supertuxkart",s:"jogou hoje · 35 min",a:"venceu a Copa Brasil"},
+ {n:"Ivo",g:"godot",s:"usou hoje · 2 h 05 min",a:"publicou um mod novo"},
+];
+function fmtPlaytime(m){
+  m=Math.floor(m||0);
+  if(m<=0) return "0 min";
+  if(m<60) return m+" min";
+  const h=Math.floor(m/60), r=m%60;
+  return r? `${h} h ${String(r).padStart(2,"0")} min` : h+" h";
+}
+function relTime(ts){
+  if(!ts) return "—";
+  const sec=(Date.now()-ts)/1000;
+  if(sec<60) return "agora";
+  const m=Math.floor(sec/60); if(m<60) return "há "+m+" min";
+  const hrs=Math.floor(m/60); if(hrs<24) return "há "+hrs+" h";
+  const d=Math.floor(hrs/24); if(d===1) return "ontem";
+  if(d<30) return "há "+d+" dias";
+  return "há "+Math.floor(d/30)+" mês(es)";
+}
+function achState(id){
+  const pt=playtime[id]||0, op=opens[id]||0;
+  const st={"primeiro":pt>=1,"visitante":op>=3,"explorador":pt>=10,"dedicado":pt>=30,"veterano":pt>=60};
+  st["perfeccionista"]=Object.values(st).filter(Boolean).length>=5;
+  return st;
+}
+function checkAchievements(id){
+  const it=byId(id); if(!it) return;
+  const st=achState(id);
+  ACH_T.forEach(a=>{
+    const key=id+":"+a.k;
+    if(st[a.k] && !unlockedAch.has(key)){
+      unlockedAch.add(key); saveState();
+      pushNotif("i-trophy",`Conquista desbloqueada em <b>${it.title}</b>: ${a.n}`);
+      toast(`<svg class="ic sm"><use href="#i-trophy"/></svg> Conquista: <b>${a.n}</b> em ${it.title}`);
+    }
+  });
+}
+function renderAch(it){
+  const el=$("#gAch"); if(!el||!it) return;
+  const st=achState(it.id); const done=Object.values(st).filter(Boolean).length;
+  const c=$("#gAchCount"); if(c) c.textContent=`· ${done}/${ACH_T.length} desbloqueadas`;
+  el.innerHTML=ACH_T.map(a=>{
+    const un=st[a.k];
+    return `<div class="ach ${un?"":"locked"}" title="${un?"Desbloqueada":"Bloqueada"}"><svg class="ic"><use href="#${un?a.ic:"i-trophy"}"/></svg><strong>${a.n}</strong><p>${a.d.split("{g}").join(it.title)}</p><p style="margin-top:5px;font-weight:700;color:${un?"var(--green)":"var(--muted)"}">${un?"DESBLOQUEADA":"BLOQUEADA"}</p></div>`;
+  }).join("");
+}
+function seedReviews(id){
+  let h=0; for(const ch of id) h=(h*31+ch.charCodeAt(0))>>>0;
+  const out=[], used=new Set();
+  for(let i=0;i<3;i++){ let idx=(h+i*2)%REVIEW_POOL.length; while(used.has(idx)) idx=(idx+1)%REVIEW_POOL.length; used.add(idx); out.push(REVIEW_POOL[idx]); }
+  return out;
+}
+function renderReviews(it){
+  const box=$("#gReviews"); if(!box||!it) return;
+  const items=[];
+  const mine=userReviews[it.id];
+  if(mine) items.push({a:"Você",t:mine.text,r:mine.rate,h:0,mine:true,key:it.id+":mine"});
+  seedReviews(it.id).forEach((r,idx)=>items.push({a:r.a,t:r.t,r:r.r,h:r.h,mine:false,key:it.id+"-"+idx}));
+  box.innerHTML=items.map(rv=>{
+    const voted=helpfulVotes.has(rv.key);
+    return `<div class="review-item ${rv.mine?"mine":""}"><div class="review-head"><strong>${rv.a}</strong><span class="stars">${"★".repeat(rv.r)}<span style="color:#cbd5c9">${"★".repeat(5-rv.r)}</span></span><span class="dl-queue-tag">${rv.r>=4?"Recomendo":"Não recomendo"}</span></div><p>${rv.t}</p><button class="mini-btn" data-helpful="${rv.key}"><svg class="ic xs"><use href="#i-check"/></svg> Útil (${rv.h+(voted?1:0)})</button></div>`;
+  }).join("");
+}
+function fillSummary(it){
+  const el=$("#gSummary"); if(!el||!it) return;
+  const pt=playtime[it.id]||0;
+  if(pt<=0 && !lastPlayed[it.id]){ el.classList.add("hidden"); el.innerHTML=""; return; }
+  const st=achState(it.id); const done=Object.values(st).filter(Boolean).length;
+  const sess=playingNow&&playingNow.id===it.id? `<span><b>Sessão em andamento…</b></span>`:"";
+  el.classList.remove("hidden");
+  el.innerHTML=`<span><svg class="ic sm"><use href="#i-clock"/></svg> Tempo total: <b>${fmtPlaytime(pt)}</b></span><span>Última vez: <b>${relTime(lastPlayed[it.id])}</b></span><span><svg class="ic sm"><use href="#i-trophy"/></svg> Conquistas: <b>${done}/${ACH_T.length}</b></span>${sess}`;
+}
+function fillGameExtras(it){
+  if(!it) return;
+  fillSummary(it); renderAch(it); renderReviews(it); updatePlayButtons();
+  const mine=userReviews[it.id];
+  const ta=$("#gReviewText"), sel=$("#gReviewRate");
+  if(ta) ta.value=mine? mine.text : "";
+  if(sel&&mine) sel.value=String(mine.rate);
+}
+function updatePlayButtons(){
+  const gp=$("#gPlay"), gu=$("#gUninstall"); if(!gp) return;
+  const it=byId(activeGameTab);
+  if(!it){ gp.classList.add("hidden"); if(gu) gu.classList.add("hidden"); return; }
+  const inst=library.has(it.id);
+  gp.classList.toggle("hidden", !inst);
+  if(gu) gu.classList.toggle("hidden", !inst);
+  if(inst){
+    const isPlaying=playingNow&&playingNow.id===it.id;
+    gp.classList.toggle("playing", !!isPlaying);
+    const lbl=it.type==="game"?"JOGAR":it.type==="app"?"ABRIR":"ATIVAR MOD";
+    gp.innerHTML=isPlaying? `<svg class="ic"><use href="#i-pause"/></svg> PARAR · ${playingNow.mins} min` : `<svg class="ic"><use href="#i-play"/></svg> ${lbl}`;
+  }
+}
+function setUserStatus(){
+  const el=$("#userStatus"); if(!el) return;
+  if(playingNow){ const it=byId(playingNow.id); el.textContent="jogando "+(it?it.title:""); }
+  else el.textContent="conta local · offline ok";
+}
+let playTimer=null;
+function launchGame(id){
+  const it=byId(id); if(!it) return;
+  if(playingNow && playingNow.id===id){ stopSession(true); return; }
+  if(playingNow) stopSession(false);
+  if(!library.has(id)){ toast(`Baixe <b>${it.title}</b> primeiro — leva só alguns segundos!`); return; }
+  playingNow={id,mins:0};
+  lastPlayed[id]=Date.now(); saveState();
+  toast(it.type==="mod"? `Mod <b>${it.title}</b> ativado! Boa jogatina.` : `<b>${it.title}</b> ${it.type==="game"?"rodando":"aberto"}! (clique no botão de novo para encerrar a sessão)`);
+  setUserStatus(); updatePlayButtons(); renderContinue();
+  playTimer=setInterval(()=>{
+    playtime[id]=(playtime[id]||0)+1;
+    if(playingNow) playingNow.mins++;
+    lastPlayed[id]=Date.now(); saveState(); checkAchievements(id);
+    updatePlayButtons();
+    if(currentPage==="game"&&activeGameTab===id){ fillSummary(it); renderAch(it); }
+  },8000);
+}
+function stopSession(manual){
+  if(!playingNow) return;
+  const id=playingNow.id, mins=playingNow.mins, it=byId(id);
+  clearInterval(playTimer); playTimer=null; playingNow=null;
+  saveState(); setUserStatus(); updatePlayButtons();
+  if(it&&mins>=2) pushNotif("i-clock",`Sessão em <b>${it.title}</b>: ${mins} min registrados no histórico.`);
+  toast(`Sessão de <b>${it?it.title:""}</b> encerrada · ${mins} min jogados.`);
+  renderContinue(); renderLibrary();
+}
+function renderContinue(){
+  const wrap=$("#continueWrap"), row=$("#continueRow"); if(!wrap||!row) return;
+  const list=CATALOG.filter(x=>library.has(x.id)).sort((a,b)=>(lastPlayed[b.id]||0)-(lastPlayed[a.id]||0));
+  wrap.classList.toggle("hidden", list.length===0);
+  row.innerHTML=list.slice(0,8).map(it=>{
+    const st=achState(it.id); const done=Object.values(st).filter(Boolean).length;
+    const pct=Math.round(done/ACH_T.length*100);
+    const pt=playtime[it.id]||0;
+    const lbl=it.type==="game"?"JOGAR":it.type==="app"?"ABRIR":"ATIVAR";
+    return `<article class="card cont-card"><div class="card-cover" data-open="${it.id}"><img src="${IMG[it.img]}" style="object-position:${it.pos||'50% 50%'}" alt="${it.title}" loading="lazy" decoding="async"/><span class="free-tag">${pt>0?"RECENTE":"INSTALADO"}</span></div><div class="card-body"><h4>${it.title}</h4><p>${pt>0?`${fmtPlaytime(pt)} jogados · ${relTime(lastPlayed[it.id])}`:"Pronto para jogar"}</p><div class="cont-prog"><span style="width:${pct}%"></span></div><button class="btn btn-primary wide-btn" data-play="${it.id}"><svg class="ic sm"><use href="#i-play"/></svg> ${lbl}</button></div></article>`;
+  }).join("");
+}
+function renderFriends(){
+  const el=$("#friendsRow"); if(!el) return;
+  el.innerHTML=FRIENDS.map(f=>{
+    const it=byId(f.g); if(!it) return "";
+    return `<div class="friend-row" data-open="${it.id}"><span class="friend-av">${f.n.charAt(0)}</span><div><strong>${f.n}</strong><p>${f.s} · <b>${it.title}</b> — ${f.a}</p></div><button class="mini-btn" data-open="${it.id}"><svg class="ic xs"><use href="#i-play"/></svg> Ver</button></div>`;
+  }).join("");
+}
+function pushNotif(icon,text){
+  notifs.unshift({icon,text,ts:Date.now(),read:false});
+  if(notifs.length>40) notifs.length=40;
+  saveState(); renderNotifs();
+}
+function renderNotifs(){
+  const badge=$("#notifBadge"), panel=$("#notifPanel"); if(!badge||!panel) return;
+  const unread=notifs.filter(n=>!n.read).length;
+  badge.textContent=unread; badge.classList.toggle("hidden", unread===0);
+  panel.innerHTML=`<div class="notif-head">Notificações</div>`+(notifs.length? notifs.map(n=>`<div class="notif-item"><svg class="ic"><use href="#${n.icon}"/></svg><div>${n.text}<small>${relTime(n.ts)}</small></div></div>`).join("") : `<div class="notif-empty">Nenhuma notificação por aqui… ainda.</div>`);
+}
+const _nb=$("#notifBtn");
+if(_nb) _nb.addEventListener("click",e=>{
+  e.stopPropagation();
+  const panel=$("#notifPanel"); if(!panel) return;
+  const opening=panel.classList.contains("hidden");
+  panel.classList.toggle("hidden");
+  if(opening){ notifs.forEach(n=>n.read=true); saveState(); renderNotifs(); }
+});
+document.addEventListener("click",e=>{
+  if(!e.target.closest(".notif-wrap")){ const pn=$("#notifPanel"); if(pn) pn.classList.add("hidden"); }
+});
+const _gp=$("#gPlay");
+if(_gp) _gp.addEventListener("click",()=>{ if(activeGameTab) launchGame(activeGameTab); });
+const _gu=$("#gUninstall");
+if(_gu) _gu.addEventListener("click",()=>{
+  const it=byId(activeGameTab); if(!it) return;
+  if(confirmOn && !_gu.dataset.armed){
+    _gu.dataset.armed="1"; _gu.innerHTML="Confirmar desinstalação?";
+    setTimeout(()=>{ delete _gu.dataset.armed; _gu.innerHTML='<svg class="ic sm"><use href="#i-trash"/></svg> Desinstalar'; },2600);
+    return;
+  }
+  if(playingNow&&playingNow.id===it.id) stopSession(false);
+  library.delete(it.id); saveState();
+  toast(`<b>${it.title}</b> desinstalado da biblioteca.`);
+  refreshAllButtons(); updateGameButtons();
+});
+const _gra=$("#gReviewAdd");
+if(_gra) _gra.addEventListener("click",()=>{
+  const it=byId(activeGameTab); if(!it) return;
+  const ta=$("#gReviewText"); const txt=ta? ta.value.trim() : "";
+  if(txt.length<3){ toast("Escreva um pouquinho sobre o jogo primeiro!"); return; }
+  userReviews[it.id]={text:txt,rate:+($("#gReviewRate").value||5),ts:Date.now()};
+  saveState(); renderReviews(it);
+  pushNotif("i-tag",`Você avaliou <b>${it.title}</b>. Obrigado por compartilhar!`);
+  toast(`Avaliação de <b>${it.title}</b> publicada!`);
+});
+const _ls=$("#libSort");
+if(_ls) _ls.addEventListener("change",()=>{ libSortVal=_ls.value; renderLibrary(); });
+const _lc=$("#libCollections");
+if(_lc) _lc.addEventListener("click",e=>{
+  const chip=e.target.closest("[data-coll]");
+  if(chip){ libCollection=chip.dataset.coll; renderLibrary(); }
+});
+if(!notifs.length){
+  notifs=[
+    {icon:"i-sprout",text:"Bem-vindo à <b>v1.8.0</b>: fila de downloads, conquistas, avaliações da comunidade e notificações!",ts:Date.now(),read:false},
+    {icon:"i-refresh",text:"A Broto v1.8.0 chegou — com a barra superior preenchendo a tela toda.",ts:Date.now()-3600e3,read:false}
+  ];
+  saveState();
+}
+renderNotifs();
+
 applySettings();
 window.addEventListener("scroll",()=>{ const tw=document.getElementById("topWrap"); if(tw) tw.classList.toggle("scrolled", window.scrollY>8); }, {passive:true});
 renderHome(); renderLibrary(); showHero(0);
