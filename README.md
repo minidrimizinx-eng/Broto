@@ -4,7 +4,7 @@
 
 Loja estilo itch.io + Steam, verde & branco, quadrada e minimalista, para **jogos e apps 100% open source**: baixe, jogue, edite o código-fonte e crie mods. Sem DRM, grátis para sempre.
 
-> **Versão atual: v1.8.2** — veja o [CHANGELOG.md](CHANGELOG.md) com todas as atualizações e updates.
+> **Versão atual: v1.9.0** — veja o [CHANGELOG.md](CHANGELOG.md) com todas as atualizações e updates.
 
 ## 🎨 Temas
 - **Original (estilo Steam)** — visual escuro da Steam: fundo azul-petróleo, busca escura, cápsulas com selo verde de desconto e botões verdes
@@ -70,6 +70,7 @@ CHANGELOG.md        # todas as atualizações e updates
 ```
 
 ## 📋 Últimas atualizações
+- **v1.9.0** — Big Picture em tela cheia, cartinhas colecionáveis + perfil com distintivos, capturas durante a sessão, status online/offline, sugestões na busca e tags/jogos parecidos
 - **v1.8.2** — 14 jogos gigantes famosos com capas reais (Minecraft, Roblox, Free Fire, GTA V, RuneScape, Tibia…) e contador em bilhões
 - **v1.8.1** — Correção do erro 'Access is denied' ao abrir/atualizar (launcher abre da cópia temporária se a pasta anterior estiver travada)
 - **v1.8.0** — Funções estilo Steam: fila de downloads, JOGAR com tempo de jogo, conquistas, avaliações da comunidade, Continuar Jogando, atividade dos amigos, coleções da biblioteca, notificações e barra superior de ponta a ponta

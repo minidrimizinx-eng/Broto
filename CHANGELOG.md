@@ -4,6 +4,16 @@ Todas as atualizações da loja **Broto** (jogos & apps open source), da mais re
 
 ---
 
+## v1.9.0 — Big Picture, cartinhas, perfil & status · 29 dez 2026
+- **Modo Big Picture:** tela cheia estilo TV/console com grade grande de jogos (sua biblioteca primeiro), navegação completa por setas do teclado, Enter para jogar/abrir e Esc para sair.
+- **Cartinhas colecionáveis:** ao jogar, cartinhas caem (comuns, incomuns e raras — rara vem com aviso especial). Junte 9 de um jogo para completar o **distintivo** dele.
+- **Perfil:** clique no avatar no topo para ver nível, conquistas, tempo de jogo, favoritos, capturas, progresso dos distintivos e inventário de cartinhas por raridade.
+- **Capturas do jogador:** durante uma sessão, o botão "Capturar momento" salva uma imagem na galeria do jogo (marcada como SUA CAPTURA).
+- **Status online:** clique no seu status na barra lateral para alternar Online/Ocupado/Ausente/**Offline** — offline pausa a fila de downloads, igual à Steam.
+- **Busca com sugestões automáticas** (capa, nome e downloads) ao digitar, ignorando acentos.
+- **Tags clicáveis e "Jogos parecidos"** na página de cada jogo.
+- Correção: texto do banner de destaques agora é por jogo (o 4º slide mostrava texto errado).
+
 ## v1.8.2 — Os gigantes chegaram (capas reais) · 29 dez 2026
 - **14 jogos gigantes famosos** entraram no catálogo com imagem real, nome e descrição em português: Minecraft, Roblox, Free Fire, GTA V, Fortnite, RuneScape, Tibia, Among Us, League of Legends, PUBG: Battlegrounds, Pokémon GO, Candy Crush Saga, Valorant e Genshin Impact — downloads de milhões a bilhões, tamanhos reais e avaliações da comunidade como qualquer outro título da loja. Por enquanto é vitrine: capas e fichas para deixar a Broto com cara de loja gigante.
 - **Minecraft no carrossel de destaques** da tela inicial.

@@ -48,6 +48,9 @@
 <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></symbol>
 <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 1 2-2v-3"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+
 
 </defs>
 </svg>
@@ -80,7 +83,7 @@
     <div class="splash-meta"><span id="splashStatus">Semeando arquivos…</span><span id="splashPct">0%</span></div>
     <p class="splash-tip" id="splashTip">Dica: todo jogo aqui tem código aberto. Baixe e modifique à vontade.</p>
   </div>
-  <p class="splash-foot">BROTO v1.8.2 · FEITO COM CÓDIGO ABERTO</p>
+  <p class="splash-foot">BROTO v1.9.0 · FEITO COM CÓDIGO ABERTO</p>
 </div>
 
 <!-- ===== APP SHELL ===== -->
@@ -113,10 +116,10 @@
 
     <div class="side-user">
       <div class="avatar"><img class="avatar-img" src="images/sprout.png" alt=""/></div>
-      <div><strong>Visitante</strong><small id="userStatus">conta local · offline ok</small></div>
+      <div><strong>Visitante</strong><small id="userStatus" title="Clique para mudar seu status online">online · conta local</small></div>
       <button class="icon-btn" id="settingsBtn" title="Configurações"><svg class="ic"><use href="#i-sliders"/></svg></button>
     </div>
-    <p class="side-foot">Broto v1.8.2 · verde por natureza</p>
+    <p class="side-foot">Broto v1.9.0 · verde por natureza</p>
   </aside>
 
   <!-- MAIN -->
@@ -128,6 +131,7 @@
         <span class="search-ic"><svg class="ic"><use href="#i-search"/></svg></span>
         <input id="globalSearch" type="search" placeholder="Buscar jogos, apps, mods… ex: Mindustry, RPG, Godot"/>
         <kbd>/</kbd>
+        <div class="search-suggest hidden" id="searchSuggest"></div>
       </div>
       <div class="top-actions">
         <div class="theme-switch" title="Tema da loja">
@@ -137,11 +141,12 @@
         </div>
         <button class="chip-btn" id="topUpdatesBtn"><svg class="ic sm"><use href="#i-refresh"/></svg> Atualizações <span class="dot"></span></button>
         <button class="chip-btn" id="topLibBtn"><svg class="ic sm"><use href="#i-download"/></svg> Biblioteca <b id="topLibCount">0</b></button>
+        <button class="notif-btn" id="bpBtn" title="Modo Big Picture (tela cheia)"><svg class="ic"><use href="#i-expand"/></svg></button>
         <div class="notif-wrap">
           <button class="icon-btn notif-btn" id="notifBtn" title="Notificações"><svg class="ic"><use href="#i-bell"/></svg><span class="notif-badge hidden" id="notifBadge">0</span></button>
           <div class="notif-panel hidden" id="notifPanel"></div>
         </div>
-        <button class="avatar-btn" title="Perfil"><img class="avatar-img" src="images/sprout.png" alt=""/></button>
+        <button class="avatar-btn" id="avatarBtn" title="Meu perfil"><img class="avatar-img" src="images/sprout.png" alt=""/></button>
         <div class="win-controls">
           <button class="win-btn" id="winMin" title="Minimizar"><svg class="ic sm"><use href="#i-minus"/></svg></button>
           <button class="win-btn" id="winMax" title="Maximizar / Restaurar"><svg class="ic sm"><use href="#i-max"/></svg><svg class="ic sm hidden" id="winMaxRestore"><use href="#i-restore"/></svg></button>
@@ -310,7 +315,7 @@
         <img src="images/gears.jpg" alt=""/>
         <div class="update-hero-body">
           <div>
-            <span class="pill-tag">Broto v1.8.2 disponível</span>
+            <span class="pill-tag">Broto v1.9.0 disponível</span>
             <h3>Abas de jogo, barra que segue você</h3>
             <p>Tema Original refeito no visual da Steam: fundo escuro azulado, cápsulas de jogo com selo verde de desconto, botões verdes e aba selecionada em azul. Branco e Noite continuam disponíveis.</p>
           </div>
@@ -379,12 +384,16 @@
       <div class="modal-body game-body">
         <div class="modal-main">
           <p id="gDesc" class="lead"></p>
+          <div class="tag-row" id="gTags"></div>
           <h4>O que você pode fazer</h4>
           <ul id="gFeatures" class="features"></ul>
           <h4>Capturas</h4>
           <div class="shots" id="gShots"></div>
+          <button class="btn btn-outline hidden" id="gCaptureBtn"><svg class="ic sm"><use href="#i-camera"/></svg> Capturar momento da sessão</button>
           <h4>Conquistas <span class="ach-count" id="gAchCount"></span></h4>
           <div class="ach-grid" id="gAch"></div>
+          <h4>Jogos parecidos</h4>
+          <div class="similar-row" id="gSimilar"></div>
           <h4>Avaliações da comunidade</h4>
           <div id="gReviews"></div>
           <div class="review-form">
@@ -418,6 +427,23 @@
       <span>Código aberto · Sem DRM · Verde &amp; Branco</span>
     </footer>
     </main>
+  </div>
+</div>
+
+<!-- ===== BIG PICTURE ===== -->
+<div id="bigPicture" class="bp hidden">
+  <button class="notif-btn bp-close" id="bpCloseBtn" title="Sair (Esc)"><svg class="ic"><use href="#i-x"/></svg></button>
+  <div class="bp-head"><span class="hero-kicker light">Big Picture · Broto</span><h2 id="bpNowTitle">Sua coleção</h2></div>
+  <div class="bp-grid" id="bpGrid"></div>
+  <div class="bp-foot"><span><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Enter</kbd> jogar / abrir</span><span><kbd>Esc</kbd> sair</span></div>
+</div>
+
+<!-- ===== MODAL PERFIL ===== -->
+<div id="profileModal" class="modal hidden">
+  <div class="modal-backdrop" data-close-profile></div>
+  <div class="modal-card profile-card">
+    <button class="modal-x" data-close-profile><svg class="ic sm"><use href="#i-x"/></svg></button>
+    <div class="profile-body" id="profileBody"></div>
   </div>
 </div>
 

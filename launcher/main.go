@@ -23,7 +23,7 @@ import (
 //go:embed payload.tar.zst
 var payload []byte
 
-const version = "1.8.2"
+const version = "1.9.0"
 
 func cacheDir() string {
 	if v := strings.TrimSpace(os.Getenv("LOCALAPPDATA")); v != "" {

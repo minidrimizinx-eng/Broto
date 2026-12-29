@@ -163,6 +163,9 @@ let userReviews = JSON.parse(safeGet("broto_myreviews")||"{}");
 let helpfulVotes = new Set(JSON.parse(safeGet("broto_helpful")||"[]"));
 let notifs = JSON.parse(safeGet("broto_notifs")||"[]");
 let playingNow = null; // {id, mins}
+let cards = JSON.parse(safeGet("broto_cards")||"[]"); // {g,r,ts}
+let userShots = JSON.parse(safeGet("broto_usershots")||"{}"); // id -> [src]
+let userStatusMode = safeGet("broto_status")||"online";
 let downloads = {}; // id -> {pct,paused,done,timer}
 let currentPage = "home";
 let currentCat = "Todos";
@@ -185,6 +188,8 @@ function saveState(){
   safeSet("broto_myreviews", JSON.stringify(userReviews));
   safeSet("broto_helpful", JSON.stringify([...helpfulVotes]));
   safeSet("broto_notifs", JSON.stringify(notifs));
+  safeSet("broto_cards", JSON.stringify(cards));
+  safeSet("broto_usershots", JSON.stringify(userShots));
 }
 
 /* ================= TOAST ================= */
@@ -331,6 +336,7 @@ function renderLibrary(){
 }
 function renderUpdates(){
   const U = [
+    ["Broto v1.9.0 — Big Picture, cartinhas, perfil e status online","Hoje","Chegou o Modo Big Picture em tela cheia com navegação por setas do teclado, cartinhas colecionáveis que caem enquanto você joga (comuns, incomuns e raras) e seu perfil com nível, distintivos por jogo e inventário. Jogando um jogo, dá para capturar momentos para a galeria dele. Clique no seu status na barra lateral para ficar Online, Ocupado, Ausente ou Offline (offline pausa os downloads). A busca ganhou sugestões automáticas e as páginas dos jogos têm tags clicáveis e jogos parecidos.",["App Broto","Big Picture"]],
     ["Broto v1.8.2 — Os gigantes chegaram (capas reais)","Hoje","Minecraft, Roblox, Free Fire, GTA V, Fortnite, RuneScape, Tibia, Among Us, League of Legends, PUBG, Pokémon GO, Candy Crush, Valorant e Genshin Impact entraram na loja com artes reais, nomes e descrições em português — os maiorais do mundo dos jogos, só pra enfeitar a Broto enquanto as versões open source não chegam.",["Catálogo","Capas"]],
     ["Broto v1.8.1 — Correção: o Broto abre mesmo com a pasta anterior travada","Hoje","Se a atualização travava no erro 'Access is denied' ao trocar os arquivos, esta versão resolve: o Broto tenta a instalação com calma e, se a pasta anterior estiver em uso (app aberto ou antivírus), abre direto da cópia temporária completa. Nenhuma janela de erro nesse caminho.",["Correção","Abertura"]],
     ["Broto v1.8.0 — Funções estilo Steam de verdade","Hoje","Barra superior agora preenche a tela de ponta a ponta (sem margens laterais) e a busca ocupa todo o espaço. Chegaram também: fila de downloads com velocidade e tempo restante, botão JOGAR com tempo de jogo e última sessão, conquistas por jogo, avaliações da comunidade com voto útil, prateleira Continuar Jogando, atividade dos amigos, coleções e ordenação na Biblioteca, gerenciador de espaço ocupado e sino de notificações.",["App Broto","Steam","Novidades"]],
@@ -368,7 +374,7 @@ function showHero(i){
   img.style.opacity=0;
   setTimeout(()=>{ img.src=IMG[it.img]; img.style.objectPosition=it.pos||"50% 50%"; img.style.opacity=1; },180);
   img.style.transition="opacity .35s";
-  $("#heroKicker").textContent = ["★ Destaque da semana · Estratégia / Fábrica","★ RPG clássico · Engine open source","★ Simulação · Só 52 MB"][i];
+  $("#heroKicker").textContent = it.id==="mindustry" ? "★ Destaque da semana · Estratégia / Fábrica" : it.id==="minecraft" ? "★ O jogo mais vendido do mundo · Mundo aberto" : "★ Destaque · "+it.cat+(it.size<60?" · Só "+fmtSize(it.size):"");
   $("#heroTitle").textContent = it.title;
   $("#heroDesc").textContent = it.desc;
   $("#heroMeta").innerHTML = `<span class="tag green">GRÁTIS · ${it.license}</span><span class="tag"><svg class="ic xs"><use href="#i-download"/></svg> ${fmtDL(it.downloads)} downloads</span><span class="tag">${fmtSize(it.size)}</span><span class="tag">★ ${it.rating.toFixed(1)}</span>`;
@@ -499,6 +505,7 @@ function promoteNext(){
 }
 function ensureDlTimer(){ if(dlTimer) return; dlTimer=setInterval(dlTick,220); }
 function dlTick(){
+  if(userStatusMode==="offline"){ renderDock(); return; }
   const act=Object.keys(downloads).find(id=>downloads[id].status==="active");
   if(act){
     const d=downloads[act], it=byId(act);
@@ -566,7 +573,7 @@ function renderDock(){
       meta=`<span class="dl-queue-tag">Na fila · posição ${queueOrder.indexOf(id)+1}</span>`;
       actions=`<button class="mini-btn" data-canceldl="${it.id}">Cancelar</button>`;
     } else {
-      meta=d.paused? `Pausado · ${mbDone} / ${fmtSize(it.size)}` : `${mbDone} / ${fmtSize(it.size)} · <span class="dl-eta">${(d.speedNow||d.speedMBs).toFixed(1)} MB/s</span> · restam ${fmtETA(d)}`;
+      meta=userStatusMode==="offline"? "Offline — download pausado" : d.paused? `Pausado · ${mbDone} / ${fmtSize(it.size)}` : `${mbDone} / ${fmtSize(it.size)} · <span class="dl-eta">${(d.speedNow||d.speedMBs).toFixed(1)} MB/s</span> · restam ${fmtETA(d)}`;
       actions=`<button class="mini-btn" data-pausedl="${it.id}">${d.paused?'<svg class="ic xs"><use href="#i-play"/></svg> Continuar':'<svg class="ic xs"><use href="#i-pause"/></svg> Pausar'}</button><button class="mini-btn" data-canceldl="${it.id}">Cancelar</button>`;
     }
     const pctLabel=d.status==="done"?`<span class="dl-done"><svg class="ic xs"><use href="#i-check"/></svg> Concluído</span>`:`<span class="dl-pct">${Math.floor(d.pct)}%</span>`;
@@ -893,7 +900,7 @@ function fillSummary(it){
 }
 function fillGameExtras(it){
   if(!it) return;
-  fillSummary(it); renderAch(it); renderReviews(it); updatePlayButtons();
+  fillSummary(it); renderAch(it); renderReviews(it); updatePlayButtons(); renderTags(it); renderSimilar(it); updateCaptureBtn(); prependUserShots(it);
   const mine=userReviews[it.id];
   const ta=$("#gReviewText"), sel=$("#gReviewRate");
   if(ta) ta.value=mine? mine.text : "";
@@ -912,11 +919,12 @@ function updatePlayButtons(){
     const lbl=it.type==="game"?"JOGAR":it.type==="app"?"ABRIR":"ATIVAR MOD";
     gp.innerHTML=isPlaying? `<svg class="ic"><use href="#i-pause"/></svg> PARAR · ${playingNow.mins} min` : `<svg class="ic"><use href="#i-play"/></svg> ${lbl}`;
   }
+  updateCaptureBtn();
 }
 function setUserStatus(){
   const el=$("#userStatus"); if(!el) return;
-  if(playingNow){ const it=byId(playingNow.id); el.textContent="jogando "+(it?it.title:""); }
-  else el.textContent="conta local · offline ok";
+  if(playingNow){ const it=byId(playingNow.id); el.textContent="jogando "+(it?it.title:""); el.style.color=""; }
+  else { const st=statusObj(); el.textContent=st.label.toLowerCase()+" · conta local"; el.style.color=st.color; }
 }
 let playTimer=null;
 function launchGame(id){
@@ -931,7 +939,7 @@ function launchGame(id){
   playTimer=setInterval(()=>{
     playtime[id]=(playtime[id]||0)+1;
     if(playingNow) playingNow.mins++;
-    lastPlayed[id]=Date.now(); saveState(); checkAchievements(id);
+    lastPlayed[id]=Date.now(); saveState(); checkAchievements(id); if(Math.random()<0.35) earnCard(id);
     updatePlayButtons();
     if(currentPage==="game"&&activeGameTab===id){ fillSummary(it); renderAch(it); }
   },8000);
@@ -1026,6 +1034,181 @@ if(!notifs.length){
   saveState();
 }
 renderNotifs();
+
+
+/* ================= V1.9: STATUS, CARTINHAS, PERFIL, BIG PICTURE, BUSCA ================= */
+const USER_STATUSES=[
+ {id:"online",label:"Online",color:"#8ee06a"},
+ {id:"busy",label:"Ocupado",color:"#f5c542"},
+ {id:"away",label:"Ausente",color:"#aab4c4"},
+ {id:"offline",label:"Offline",color:"#ff7a7a"},
+];
+function statusObj(){ return USER_STATUSES.find(x=>x.id===userStatusMode)||USER_STATUSES[0]; }
+function cycleStatus(){
+  const i=USER_STATUSES.findIndex(x=>x.id===userStatusMode);
+  userStatusMode=USER_STATUSES[(i+1)%USER_STATUSES.length].id;
+  safeSet("broto_status",userStatusMode);
+  setUserStatus(); renderDock();
+  toast(userStatusMode==="offline"? "Você ficou <b>offline</b> — downloads pausados." : `Seu status agora é <b>${statusObj().label}</b>`);
+  if(userStatusMode!=="offline") ensureDlTimer();
+}
+const _us=$("#userStatus");
+if(_us) _us.addEventListener("click",cycleStatus);
+setUserStatus();
+
+function earnCard(id){
+  const it=byId(id); if(!it) return;
+  const r=Math.random();
+  const rarity=r<0.6?"comum":r<0.9?"incomum":"rara";
+  cards.push({g:id,r:rarity,ts:Date.now()});
+  saveState();
+  if(rarity==="rara"){
+    toast(`<svg class="ic sm"><use href="#i-trophy"/></svg> Cartinha <b>RARA</b> de ${it.title}! Veja no seu perfil.`);
+    pushNotif("i-trophy",`Cartinha <b>rara</b> de <b>${it.title}</b> no seu inventário!`);
+  } else if(rarity==="incomum"){
+    pushNotif("i-trophy",`Cartinha incomum de <b>${it.title}</b> obtida.`);
+  }
+}
+function tagsFor(it){
+  const base=[it.cat, it.type==="game"?"Jogo":it.type==="app"?"Ferramenta":"Mod", it.size<=60?"Leve":"Gigante", "Grátis"];
+  if(it.lang) base.push(it.lang);
+  return [...new Set(base)];
+}
+function renderTags(it){
+  const el=$("#gTags"); if(!el||!it) return;
+  el.innerHTML=tagsFor(it).map(t=>`<button class="tag-chip" data-tag="${t}">#${t}</button>`).join("");
+}
+function renderSimilar(it){
+  const el=$("#gSimilar"); if(!el||!it) return;
+  const sim=CATALOG.filter(x=>x.id!==it.id&&x.cat===it.cat).sort((a,b)=>b.downloads-a.downloads).slice(0,6);
+  el.innerHTML=sim.length? sim.map(x=>`<div class="similar-card" data-open="${x.id}"><img src="${IMG[x.img]}" style="object-position:${x.pos||'50% 50%'}" alt="${x.title}" loading="lazy" decoding="async"/><div class="sim-body"><h5>${x.title}</h5><p>★ ${x.rating.toFixed(1)} · ${fmtDL(x.downloads)} downloads</p></div></div>`).join("") : `<p style="color:var(--muted)">Sem similares nesta categoria ainda.</p>`;
+}
+function updateCaptureBtn(){
+  const b=$("#gCaptureBtn"); if(!b) return;
+  b.classList.toggle("hidden", !(playingNow && activeGameTab===playingNow.id));
+}
+function prependUserShots(it){
+  const box=$("#gShots"); if(!box||!it) return;
+  const mine=userShots[it.id]||[];
+  if(mine.length) box.innerHTML=mine.map(src=>`<div class="user-shot"><img src="${src}" data-shot="1" alt="Sua captura de ${it.title}"/><span class="user-shot-tag">SUA CAPTURA</span></div>`).join("")+box.innerHTML;
+}
+function captureMoment(id){
+  const it=byId(id); if(!it) return;
+  const pool=[IMG[it.img],...IMG_LIST.filter(u=>u!==IMG[it.img])];
+  const src=pool[Math.floor(Math.random()*pool.length)];
+  userShots[id]=[src,...(userShots[id]||[])].slice(0,6);
+  saveState();
+  toast(`Captura salva na galeria de <b>${it.title}</b>!`);
+  fillGamePage(it);
+}
+const _cap=$("#gCaptureBtn");
+if(_cap) _cap.addEventListener("click",()=>{ if(activeGameTab) captureMoment(activeGameTab); });
+document.addEventListener("click",e=>{
+  const tg=e.target.closest("[data-tag]"); if(!tg) return;
+  const t=tg.dataset.tag, gs=$("#globalSearch");
+  if(GAME_CATS.includes(t)){ if(gs) gs.value=""; currentCat=t; switchPage("games"); }
+  else { if(gs) gs.value=t; switchPage("games"); }
+});
+
+/* perfil + distintivos */
+function renderProfile(){
+  const box=$("#profileBody"); if(!box) return;
+  const totalAch=unlockedAch.size, achMax=CATALOG.length*6;
+  const totalMin=Object.values(playtime).reduce((a,b)=>a+b,0);
+  const lvl=1+Math.floor(totalAch/12)+Math.floor(cards.length/20);
+  const byGame={}; cards.forEach(c=>{ byGame[c.g]=(byGame[c.g]||0)+1; });
+  const badges=Object.entries(byGame).map(([g,n])=>({it:byId(g),n})).filter(x=>x.it).sort((a,b)=>b.n-a.n);
+  const rc={comum:0,incomum:0,rara:0}; cards.forEach(c=>{ if(rc[c.r]!==undefined) rc[c.r]++; });
+  const shotsN=Object.values(userShots).reduce((a,v)=>a+v.length,0);
+  const st=statusObj();
+  const playingTxt=playingNow? " · jogando "+(byId(playingNow.id)||{}).title : "";
+  box.innerHTML=`
+   <div class="profile-head">
+     <div class="profile-av"><img src="images/sprout.png" alt=""/></div>
+     <div><h2>Visitante</h2><p>conta local broto · status <b style="color:${st.color}">${st.label}</b>${playingTxt}</p><span class="level-pill">NÍVEL ${lvl}</span></div>
+   </div>
+   <div class="stat-grid">
+     <div class="stat-box"><strong>${totalAch}/${achMax}</strong><small>Conquistas</small></div>
+     <div class="stat-box"><strong>${cards.length}</strong><small>Cartinhas</small></div>
+     <div class="stat-box"><strong>${fmtPlaytime(totalMin)}</strong><small>Tempo de jogo</small></div>
+     <div class="stat-box"><strong>${library.size}</strong><small>Na biblioteca</small></div>
+     <div class="stat-box"><strong>${shotsN}</strong><small>Capturas</small></div>
+     <div class="stat-box"><strong>${wishlist.size}</strong><small>Favoritos</small></div>
+   </div>
+   <h4>Distintivos (cartinhas por jogo)</h4>
+   ${badges.length? badges.map(b=>`<div class="badge-row"><div class="badge-top"><span><b>${b.it.title}</b></span><span>${Math.min(b.n,9)}/9${b.n>=9?" · DISTINTIVO COMPLETO":""}</span></div><div class="badge-bar"><span style="width:${Math.min(100,b.n/9*100)}%"></span></div></div>`).join("") : `<p style="color:var(--muted)">Nenhuma cartinha ainda — jogue qualquer jogo da biblioteca para ganhar a primeira!</p>`}
+   <h4>Inventário de cartinhas</h4>
+   <div class="rarity-row"><span class="rarity-chip r-comum">Comum · ${rc.comum}</span><span class="rarity-chip r-incomum">Incomum · ${rc.incomum}</span><span class="rarity-chip r-rara">Rara · ${rc.rara}</span></div>`;
+  $("#profileModal").classList.remove("hidden");
+}
+const _av=$("#avatarBtn");
+if(_av) _av.addEventListener("click",renderProfile);
+$$("[data-close-profile]").forEach(el=>el.addEventListener("click",()=>$("#profileModal").classList.add("hidden")));
+
+/* busca com sugestoes */
+function normTxt(t){ return (t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,""); }
+const _gs=$("#globalSearch"), _sug=$("#searchSuggest");
+function renderSuggest(){
+  if(!_sug||!_gs) return;
+  const q=normTxt(_gs.value.trim());
+  if(q.length<2){ _sug.classList.add("hidden"); _sug.innerHTML=""; return; }
+  const m=CATALOG.filter(x=>normTxt(x.title+" "+x.cat).includes(q)).slice(0,6);
+  if(!m.length){ _sug.classList.add("hidden"); return; }
+  _sug.innerHTML=m.map(x=>`<div class="suggest-row" data-open="${x.id}"><img src="${IMG[x.img]}" alt=""/><div><strong>${x.title}</strong><small>${x.cat} · ${fmtDL(x.downloads)} downloads</small></div></div>`).join("");
+  _sug.classList.remove("hidden");
+}
+if(_gs){
+  _gs.addEventListener("input",renderSuggest);
+  _gs.addEventListener("focus",renderSuggest);
+  _gs.addEventListener("blur",()=>setTimeout(()=>_sug&&_sug.classList.add("hidden"),180));
+  _gs.addEventListener("keydown",e=>{ if(e.key==="Escape"&&_sug) _sug.classList.add("hidden"); });
+}
+
+/* Big Picture */
+let bpOpen=false, bpIndex=0, bpItems=[];
+function renderBP(){
+  const lib=CATALOG.filter(x=>library.has(x.id)).sort((a,b)=>(lastPlayed[b.id]||0)-(lastPlayed[a.id]||0));
+  const trend=[...CATALOG].sort((a,b)=>b.downloads-a.downloads);
+  const seen=new Set(); bpItems=[];
+  [...lib,...trend].forEach(x=>{ if(!seen.has(x.id)&&bpItems.length<12){ seen.add(x.id); bpItems.push(x); } });
+  const grid=$("#bpGrid"); if(!grid) return;
+  grid.innerHTML=bpItems.map((x,i)=>`<div class="bp-tile" data-bp="${i}"><img src="${IMG[x.img]}" style="object-position:${x.pos||'50% 50%'}" alt=""/><span class="bp-now">${library.has(x.id)?(x.type==="game"?"JOGAR":x.type==="app"?"ABRIR":"ATIVAR"):"VER NA LOJA"}</span><div class="bp-meta"><strong>${x.title}</strong><small>${x.cat} · ★ ${x.rating.toFixed(1)} · ${fmtDL(x.downloads)}</small></div></div>`).join("");
+  bpIndex=0; markBP();
+}
+function markBP(){
+  $$(".bp-tile").forEach((t,i)=>t.classList.toggle("focused", i===bpIndex));
+  const el=document.querySelector(`.bp-tile[data-bp="${bpIndex}"]`);
+  if(el) el.scrollIntoView({block:"nearest"});
+  const now=bpItems[bpIndex];
+  const h=$("#bpNowTitle"); if(h&&now) h.textContent=now.title;
+}
+function openBP(){ bpOpen=true; const bp=$("#bigPicture"); if(bp) bp.classList.remove("hidden"); renderBP(); }
+function closeBP(){ bpOpen=false; const bp=$("#bigPicture"); if(bp) bp.classList.add("hidden"); }
+function bpActivate(){
+  const it=bpItems[bpIndex]; if(!it) return;
+  closeBP();
+  if(library.has(it.id)&&it.type!=="mod") launchGame(it.id); else openGameTab(it.id);
+}
+const _bp=$("#bpBtn");
+if(_bp) _bp.addEventListener("click",openBP);
+const _bpc=$("#bpCloseBtn");
+if(_bpc) _bpc.addEventListener("click",closeBP);
+const _bpg=$("#bpGrid");
+if(_bpg) _bpg.addEventListener("click",e=>{ const t=e.target.closest("[data-bp]"); if(t){ bpIndex=+t.dataset.bp; markBP(); bpActivate(); } });
+document.addEventListener("keydown",e=>{
+  if(!bpOpen) return;
+  const tiles=$$(".bp-tile"); if(!tiles.length) return;
+  const top0=tiles[0].offsetTop;
+  const cols=Math.max(1,tiles.filter(t=>t.offsetTop===top0).length);
+  if(e.key==="ArrowRight") bpIndex=Math.min(bpItems.length-1,bpIndex+1);
+  else if(e.key==="ArrowLeft") bpIndex=Math.max(0,bpIndex-1);
+  else if(e.key==="ArrowDown") bpIndex=Math.min(bpItems.length-1,bpIndex+cols);
+  else if(e.key==="ArrowUp") bpIndex=Math.max(0,bpIndex-cols);
+  else if(e.key==="Enter"){ e.preventDefault(); bpActivate(); return; }
+  else if(e.key==="Escape"){ closeBP(); return; }
+  else return;
+  e.preventDefault(); markBP();
+});
 
 applySettings();
 window.addEventListener("scroll",()=>{ const tw=document.getElementById("topWrap"); if(tw) tw.classList.toggle("scrolled", window.scrollY>8); }, {passive:true});
