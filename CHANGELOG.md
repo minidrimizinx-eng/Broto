@@ -4,6 +4,11 @@ Todas as atualizações da loja **Broto** (jogos & apps open source), da mais re
 
 ---
 
+## v1.7.1 — Correções da página do jogo · 29 dez 2026
+- **Capturas corrigidas:** a primeira imagem da página do jogo (e do modal) aparecia quebrada — agora usa a URL real da capa.
+- **Lista de recursos limpa:** marcador quadrado verde alinhado em cada item, sem fragmento solto na borda.
+- **Topo organizado:** título do jogo só na aba (sem duplicar no miolo da barra) e aba alinhada ao conteúdo.
+
 ## v1.7.0 — Abas de jogo, barra que segue você & brotinho nascendo · 29 dez 2026
 - **Barra superior grudada:** a barra de busca agora acompanha a rolagem (com sombra suave ao rolar), no estilo da navegação fixa da Steam.
 - **Jogos em abas novas estilo navegador:** abrir um jogo cria uma aba no topo (dá pra abrir vários, trocar entre eles, fechar com o × e voltar com o botão Voltar). A página do jogo tem hero, preço GRÁTIS com selo −100%, requisitos e capturas clicáveis com zoom (lightbox).

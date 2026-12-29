@@ -243,6 +243,7 @@ function renderLibrary(){
 }
 function renderUpdates(){
   const U = [
+    ["Broto v1.7.1 — Correções da página do jogo","Hoje","Primeira captura da página do jogo corrigida (aparecia quebrada), lista de recursos com marcador limpo e título sem duplicar entre a barra e a aba, aba alinhada ao conteúdo.",["Correção","Página do jogo"]],
     ["Broto v1.7.0 — Abas de jogo & brotinho nascendo","Hoje","A barra superior agora acompanha a rolagem (com sombra ao rolar), os jogos abrem em abas novas estilo navegador com botão voltar, e a abertura mostra o brotinho nascendo sobre fundo transparente — terra, caule, folhas e veinhas — junto da barra de carregamento. Reflexos e animações novos em cards, botões e capturas.",["App Broto","Abas","Animação"]],
     ["Broto v1.6.0 — Visual Steam de verdade","Hoje","O tema Original foi refeito no visual da Steam: fundo escuro azul-petróleo, barra de busca escura estilo Steam, destaque em carrossel com botões verdes, cápsulas de jogo com selo verde-limão e título em fonte leve. Os temas Todo Branco e Noite continuam nos ícones do topo.",["App Broto","Visual","Steam"]],
     ["Broto v1.5.2 — Correção: app não abria","Hoje","A v1.5.1 removeu o ffmpeg.dll, que o Chromium exige já na inicialização, e o Broto nem abria. Restaurado o ffmpeg.dll (e os demais DLLs de runtime) e o launcher agora mostra um aviso na tela se a abertura falhar, em vez de fechar em silêncio.",["App Broto","Correção","Crítico"]],
@@ -333,12 +334,11 @@ function fillGamePage(it){
   $("#gMeta").textContent=`★ ${it.rating.toFixed(1)} · ${fmtDL(it.downloads)} downloads · ${it.license}`;
   $("#gDesc").textContent=it.desc;
   $("#gFeatures").innerHTML=it.features.map(f=>`<li>${f}</li>`).join("");
-  const shots=[it.img, ...IMG_LIST.filter(k=>IMG[k]!==IMG[it.img])].slice(0,3);
+  const shots=[IMG[it.img], ...IMG_LIST.filter(u=>u!==IMG[it.img])].slice(0,3);
   $("#gShots").innerHTML=shots.map(sh=>`<img src="${sh}" data-shot="1" alt="Captura de ${it.title}"/>`).join("");
   $("#gRepo").href=it.repo;
   $("#gSpecs").innerHTML=[["Licença",it.license],["Tamanho",fmtSize(it.size)],["Categoria",it.cat],["Linguagem",it.lang],["Downloads",fmtDL(it.downloads)],["Avaliação","★ "+it.rating.toFixed(1)],["Plataforma","Windows · Linux · macOS"]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
   updateGameButtons();
-  const tb=$("#tbPage"); if(tb) tb.textContent=it.title.toLowerCase();
 }
 function openGameTab(id){
   const it=byId(id); if(!it) return;
@@ -372,7 +372,7 @@ function openDetail(id){
   $("#dMeta").textContent = `★ ${it.rating.toFixed(1)} · ${fmtDL(it.downloads)} downloads · ${it.license}`;
   $("#dDesc").textContent = it.desc;
   $("#dFeatures").innerHTML = it.features.map(f=>`<li>${f}</li>`).join("");
-  const shots = [it.img, ...IMG_LIST.filter(k=>IMG[k]!==IMG[it.img])].slice(0,3);
+  const shots = [IMG[it.img], ...IMG_LIST.filter(u=>u!==IMG[it.img])].slice(0,3);
   $("#dShots").innerHTML = shots.map(s=>`<img src="${s}" alt="Captura de ${it.title}"/>`).join("");
   const dl = $("#dDownload");
   dl.dataset.download = it.id;
