@@ -4,6 +4,10 @@ Todas as atualizações da loja **Broto** (jogos & apps open source), da mais re
 
 ---
 
+## v1.5.2 — Correção: app não abria · 29 dez 2026
+- **Correção crítica:** a v1.5.1 removeu o `ffmpeg.dll` do pacote, mas o Chromium/Electron carrega esse DLL já na inicialização — sem ele o app nem abria. Restaurado o `ffmpeg.dll` e, por segurança, também os demais arquivos de runtime (SwiftShader/Vulkan).
+- O launcher portátil agora **mostra um aviso na tela** se a extração ou a abertura falhar, em vez de fechar em silêncio.
+
 ## v1.5.1 — Abre rápido & leve · 28 dez 2026
 Otimização de desempenho para PCs fracos, sem remover nenhuma função:
 - Splash de carregamento cortada pela metade (~0,9s)

@@ -1,18 +1,21 @@
 // Broto.exe (portable, arquivo unico e leve)
-// O payload (app Electron) vai embutido como tar.zst (Zstd -19): bem menor que zip.
+// O payload (app Electron) vai embutido como tar.zst (Zstd -19).
 // Na primeira abertura prepara o app em %LOCALAPPDATA%\Broto\app (silencioso, ~2s).
-// Nas proximas, abre direto: nenhum arquivo extra na pasta, nenhuma extracao.
+// Nas proximas, abre direto. Se algo falhar, mostra um aviso na tela (nunca morre em silencio).
 package main
 
 import (
 	"archive/tar"
 	"bytes"
 	_ "embed"
+	"errors"
+	"fmt"
 	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"github.com/klauspost/compress/zstd"
 )
@@ -20,7 +23,7 @@ import (
 //go:embed payload.tar.zst
 var payload []byte
 
-const version = "1.5.1"
+const version = "1.5.2"
 
 func cacheDir() string {
 	if v := strings.TrimSpace(os.Getenv("LOCALAPPDATA")); v != "" {
@@ -42,7 +45,7 @@ func ready(dir string) bool {
 }
 
 func extract(dir string) error {
-	stage := dir + ".tmp"
+	stage := fmt.Sprintf("%s.tmp-%d", dir, os.Getpid())
 	_ = os.RemoveAll(stage)
 	if err := os.MkdirAll(stage, 0o755); err != nil {
 		return err
@@ -87,6 +90,7 @@ func extract(dir string) error {
 			return err
 		}
 	}
+	defer os.RemoveAll(stage)
 	if err := os.WriteFile(filepath.Join(stage, ".version"), []byte(version), 0o644); err != nil {
 		return err
 	}
@@ -104,10 +108,27 @@ func main() {
 	if !ready(dir) {
 		if err := extract(dir); err != nil {
 			_ = os.WriteFile(filepath.Join(os.TempDir(), "broto-launch.log"), []byte(err.Error()), 0o644)
+			showError("O Broto nao conseguiu preparar os arquivos do aplicativo.\n\n" +
+				"Detalhe do erro:\n" + err.Error() +
+				"\n\nTente abrir de novo. Se continuar, apague a pasta Broto dentro de %LOCALAPPDATA% e abra novamente.")
 			return
 		}
 	}
 	cmd := exec.Command(filepath.Join(dir, "Broto.exe"))
 	cmd.Dir = dir
-	_ = cmd.Start()
+	started := time.Now()
+	if err := cmd.Start(); err != nil {
+		showError("O Broto nao conseguiu abrir.\n\nDetalhe:\n" + err.Error() +
+			"\n\nApague a pasta Broto dentro de %LOCALAPPDATA% (ou %TEMP%) e abra de novo.")
+		return
+	}
+	if err := cmd.Wait(); err != nil && time.Since(started) < 15*time.Second {
+		code := ""
+		var ee *exec.ExitError
+		if errors.As(err, &ee) {
+			code = fmt.Sprintf("\nCodigo de saida: %d", ee.ExitCode())
+		}
+		showError("O Broto fechou logo ao abrir." + code +
+			"\n\nTente apagar a pasta Broto dentro de %LOCALAPPDATA% e abrir de novo. Se o problema continuar, baixe o Broto.exe novamente da Release mais recente no GitHub.")
+	}
 }
