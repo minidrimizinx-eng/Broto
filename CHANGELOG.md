@@ -4,6 +4,9 @@ Todas as atualizações da loja **Broto** (jogos & apps open source), da mais re
 
 ---
 
+## v1.8.1 — Correção: erro "Access is denied" ao abrir · 29 dez 2026
+- **Launcher robusto na atualização:** ao trocar os arquivos da versão anterior, o Broto agora tenta a troca com repetidas tentativas (aguarda liberações de antivírus/appcompat anterior) e, se a pasta antiga continuar travada, **abre direto da cópia temporária já extraída** — nada de janela de erro nesse caminho. Pastas temporárias/antigas esquecidas são limpas nas próximas aberturas.
+
 ## v1.8.0 — Funções estilo Steam & barra ponta a ponta · 29 dez 2026
 - **Barra superior de ponta a ponta:** a barra de busca/fechar agora preenche a largura inteira da janela (sem margens laterais) e a busca ocupa todo o espaço disponível.
 - **Fila de downloads:** vários downloads entram na fila e baixam um por vez, com velocidade (MB/s), tempo restante, posição na fila, pausar/continuar e cancelar — igual ao gerenciador da Steam.
