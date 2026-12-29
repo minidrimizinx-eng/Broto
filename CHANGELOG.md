@@ -1,0 +1,51 @@
+# 📋 Changelog — Broto
+
+Todas as atualizações da loja **Broto** (jogos & apps open source), da mais recente para a mais antiga.
+
+---
+
+## v1.5.1 — Abre rápido & leve · 28 dez 2026
+Otimização de desempenho para PCs fracos, sem remover nenhuma função:
+- Splash de carregamento cortada pela metade (~0,9s)
+- **Renderização sob demanda:** as páginas (Jogos, Apps, Mods, Atualizações, Publicar) só são montadas na primeira vez que são abertas, e o resto da tela inicial só monta quando você rola até lá (IntersectionObserver)
+- Imagens dos cards com `decoding="async"` (não travam a CPU ao carregar)
+- `content-visibility` nas grades e na timeline: seções fora da tela custam zero processamento
+- Spellcheck desligado no Electron e limpeza de código duplicado
+- Removido `ffmpeg.dll` do pacote (o app não usa vídeo/áudio)
+
+## v1.5.0 — Temas Branco, Original e Noite · 28 dez 2026
+- **Três temas completos:** Todo Branco (a loja inteira branca, incluindo a sidebar), Original (verde + branco, o padrão) e Noite (modo escuro completo)
+- Troca rápida pelos ícones na barra superior (broto = Original, sol = Branco, lua = Noite) ou nas Configurações; a escolha fica salva
+- **Mais configurações:** densidade da grade (Confortável/Compacta), banner contínuo, tela de carregamento, notificações, confirmação ao remover da biblioteca, pasta de downloads editável e “Restaurar padrões”
+
+## v1.4.2 — Mais leve · 28 dez 2026
+- Pacote do `.exe` comprimido com **Zstd nível 19** (tar.zst embutido no launcher Go) no lugar do zip: 104 MB → 77 MB
+- Imagens das capas otimizadas de PNG (~6,5 MB) para JPG na mesma resolução (~0,6 MB)
+- Removidos arquivos não usados pelo app (SwiftShader/Vulkan e idiomas extras do Chromium)
+
+## v1.4.1 — Correção da barra superior · 28 dez 2026
+- A barra de busca **não fica mais travada (sticky)** por cima do banner ao rolar a página — ela rola junto com o conteúdo
+- Removida a faixa separada da barra de título: minimizar/maximizar/fechar agora ficam **dentro da própria barra de busca**, que também serve como área de arrastar a janela (estilo Steam)
+
+## v1.4.0 — Capa nova & barra própria · 28 dez 2026
+- **Capa oficial do Broto:** brotinho enviado pelo autor, recortado com fundo transparente (flood-fill a partir das bordas) e aplicado na splash, sidebar, ícone do app e no `.exe`
+- Janela sem moldura do Windows com barra de título própria transparente e arrastável, botões minimizar/maximizar/fechar estilo Steam (depois integrada à barra de busca na v1.4.1)
+
+## v1.3.0 — Quadrada & limpa · 28 dez 2026
+- Design refeito: **zero cantos arredondados** em tudo (quadrados perfeitos)
+- **Zero emojis:** conjunto de ícones SVG originais desenhados para o app (casa, controle, quebra-cabeça, download, busca, coração, trem, carro, mira etc.)
+- Visual plano e minimalista inspirado na Steam: sidebar sólida, botões retos em caixa-alta, sem sombras suaves
+
+## v1.2.0 — Downloads estilo Steam · 28 dez 2026
+- Tela de carregamento (splash) animada com o brotinho
+- Gerenciador de downloads estilo Steam (velocidade, pausar, cancelar, concluir → Biblioteca)
+- Aba de Mods com instalação em 1 clique, Biblioteca com itens instalados e favoritos
+- Busca instantânea em todo o catálogo (tecla `/`)
+
+## v1.1.0 — Biblioteca & favoritos · 28 dez 2026
+- Biblioteca dos jogos/apps baixados, com Jogar/Abrir e remover
+- Favoritos (coração) e ordenação do catálogo
+
+## v1.0.0 — Primeira versão · 28 dez 2026
+- Loja open source estilo itch.io, verde & branco, com abas Descobrir, Jogos, Apps, Mods, Biblioteca, Atualizações e Publicar projeto
+- Catálogo inicial: Mindustry, OpenMW, OpenTTD, OpenRSC (estilo RuneScape clássico), Godot, Blender e outros projetos reais de código aberto, com botão para o código-fonte

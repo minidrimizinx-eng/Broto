@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Broto — Loja Open Source de Jogos & Apps</title>
+<link rel="icon" href="icon.png"/>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body data-theme="original">
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+<symbol id="i-gamepad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 7h10l4 3v7H3v-7l4-3z"/><path d="M8 10v4M6 12h4"/><rect x="15.5" y="10" width="2" height="2" fill="currentColor" stroke="none"/><rect x="18" y="12.5" width="2" height="2" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-apps" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></symbol>
+<symbol id="i-puzzle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"><path d="M10 3h4v4h7v7h-4v7h-7v-4H3v-7h4V6h3V3z"/><path d="M10 6H7"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M12 3v12"/><path d="M6 10l6 6 6-6"/><path d="M4 17v4h16v-4"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h13M20 17h0"/><rect x="14" y="5" width="4" height="4" fill="currentColor" stroke="none"/><rect x="8" y="10" width="4" height="4" fill="currentColor" stroke="none"/><rect x="17" y="15" width="4" height="4" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"><path d="M12 20.5S4 15.5 2.8 10.2C2 6.8 4.2 4 7.2 4c1.9 0 3.6 1 4.8 2.6C13.2 5 14.9 4 16.8 4c3 0 5.2 2.8 4.4 6.2C20 15.5 12 20.5 12 20.5z"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M8 6 3 12l5 6M16 6l5 6-5 6M13.5 4 10.5 20"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 12.5 10 18 20 6"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 9l7 7 7-7"/></symbol>
+<symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/><path d="M12 12C12 8.5 9.5 6 5.5 6c0 3.8 2.6 6 6.5 6z" fill="currentColor"/><path d="M12 10c0-3.4 2.5-5.9 6.5-5.9 0 3.7-2.6 5.9-6.5 5.9z" fill="currentColor" opacity=".72"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"><path d="M12 3l7 2.6V11c0 4.8-3 7.6-7 9.4C8 18.6 5 15.8 5 11V5.6L12 3z"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"><path d="M6 21V4"/><path d="M6 5h13l-3 3.5L19 12H6" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-platform" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="16" width="5" height="5"/><rect x="9.5" y="11" width="5" height="10"/><rect x="16" y="6" width="5" height="15"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"><path d="M7 10l1.6-5h6.8L17 10"/><rect x="4" y="10" width="16" height="6"/><path d="M6 16v5M18 16v5M4 19h16"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><rect x="10.6" y="10.6" width="2.8" height="2.8" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-train" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"><rect x="6" y="3" width="12" height="13"/><path d="M6 10h12M9 13.5h.01M15 13.5h.01" stroke-width="2.4"/><path d="M8 16l-3 5M16 16l3 5M5 21h14"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"><path d="M5 19C5 10.5 10.8 4.6 20 4c-.6 9.2-6.5 15-15 15z"/><path d="M5 19c3-5.5 7-9.5 12-12"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"><path d="M4 4h7l9 9-7 7-9-9V4z"/><rect x="7.5" y="7.5" width="2.4" height="2.4" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1c0-3.3 3.6-5 8-5s8 1.7 8 5v1"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 12h16"/></symbol>
+<symbol id="i-max" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14"/></symbol>
+<symbol id="i-restore" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="11" height="11"/><path d="M5 16V5h11"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"><path d="M20 13.2A8.5 8.5 0 1 1 10.8 4 6.8 6.8 0 0 0 20 13.2z"/></symbol>
+</defs>
+</svg>
+
+<!-- ===== SPLASH / TELA DE CARREGAMENTO ESTILO STEAM ===== -->
+<div id="splash" aria-hidden="true">
+  <div class="splash-bg"></div>
+  <div class="splash-card">
+    <div class="sprout-wrap">
+      <img class="sprout-img" src="images/sprout.png" alt="Broto"/>
+    </div>
+    <h1 class="splash-logo">broto<span>.</span></h1>
+    <p class="splash-tag">jogos &amp; apps open source · baixe, edite, crie mods</p>
+    <div class="splash-bar"><span id="splashFill"></span></div>
+    <div class="splash-meta"><span id="splashStatus">Semeando arquivos…</span><span id="splashPct">0%</span></div>
+    <p class="splash-tip" id="splashTip">Dica: todo jogo aqui tem código aberto. Baixe e modifique à vontade.</p>
+  </div>
+  <p class="splash-foot">BROTO v1.5.1 · FEITO COM CÓDIGO ABERTO</p>
+</div>
+
+<!-- ===== APP SHELL ===== -->
+<div id="app" class="app hidden-init">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand" data-goto="home" title="Broto — Início">
+      <img src="icon.png" alt="Broto" class="brand-icon"/>
+      <div class="brand-text"><strong>broto<i>.</i></strong><small>open source store</small></div>
+    </div>
+
+    <nav class="nav" id="mainNav">
+      <button class="nav-item active" data-page="home"><span class="ni"><svg class="ic"><use href="#i-home"/></svg></span> Descobrir</button>
+      <button class="nav-item" data-page="games"><span class="ni"><svg class="ic"><use href="#i-gamepad"/></svg></span> Jogos <em>grandes &amp; pequenos</em></button>
+      <button class="nav-item" data-page="apps"><span class="ni"><svg class="ic"><use href="#i-apps"/></svg></span> Apps &amp; Ferramentas</button>
+      <button class="nav-item" data-page="mods"><span class="ni"><svg class="ic"><use href="#i-puzzle"/></svg></span> Mods <span class="badge" id="modsBadge">12</span></button>
+      <button class="nav-item" data-page="library"><span class="ni"><svg class="ic"><use href="#i-download"/></svg></span> Biblioteca <span class="badge green" id="libBadge">0</span></button>
+      <button class="nav-item" data-page="updates"><span class="ni"><svg class="ic"><use href="#i-refresh"/></svg></span> Atualizações <span class="badge hot" id="updBadge">3</span></button>
+      <button class="nav-item" data-page="create"><span class="ni"><svg class="ic"><use href="#i-plus"/></svg></span> Publicar projeto</button>
+    </nav>
+
+    <div class="side-card">
+      <img src="images/terrain.jpg" alt="" class="side-card-img"/>
+      <div class="side-card-body">
+        <strong>100% código aberto</strong>
+        <p>Sem DRM. Baixe o fonte, edite, compile e compartilhe seus mods.</p>
+      </div>
+    </div>
+
+    <div class="side-user">
+      <div class="avatar"><img class="avatar-img" src="images/sprout.png" alt=""/></div>
+      <div><strong>Visitante</strong><small>conta local · offline ok</small></div>
+      <button class="icon-btn" id="settingsBtn" title="Configurações"><svg class="ic"><use href="#i-sliders"/></svg></button>
+    </div>
+    <p class="side-foot">Broto v1.5.1 · verde por natureza</p>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <header class="topbar">
+      <span class="crumb" id="tbPage">descobrir</span>
+      <div class="searchbox">
+        <span class="search-ic"><svg class="ic"><use href="#i-search"/></svg></span>
+        <input id="globalSearch" type="search" placeholder="Buscar jogos, apps, mods… ex: Mindustry, RPG, Godot"/>
+        <kbd>/</kbd>
+      </div>
+      <div class="top-actions">
+        <div class="theme-switch" title="Tema da loja">
+          <button data-set-theme="original" title="Tema Original"><svg class="ic sm"><use href="#i-sprout"/></svg></button>
+          <button data-set-theme="white" title="Todo Branco"><svg class="ic sm"><use href="#i-sun"/></svg></button>
+          <button data-set-theme="night" title="Noite"><svg class="ic sm"><use href="#i-moon"/></svg></button>
+        </div>
+        <button class="chip-btn" id="topUpdatesBtn"><svg class="ic sm"><use href="#i-refresh"/></svg> Atualizações <span class="dot"></span></button>
+        <button class="chip-btn" id="topLibBtn"><svg class="ic sm"><use href="#i-download"/></svg> Biblioteca <b id="topLibCount">0</b></button>
+        <button class="avatar-btn" title="Perfil"><img class="avatar-img" src="images/sprout.png" alt=""/></button>
+        <div class="win-controls">
+          <button class="win-btn" id="winMin" title="Minimizar"><svg class="ic sm"><use href="#i-minus"/></svg></button>
+          <button class="win-btn" id="winMax" title="Maximizar / Restaurar"><svg class="ic sm"><use href="#i-max"/></svg><svg class="ic sm hidden" id="winMaxRestore"><use href="#i-restore"/></svg></button>
+          <button class="win-btn close" id="winClose" title="Fechar"><svg class="ic sm"><use href="#i-x"/></svg></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ HOME / DESCOBRIR ============ -->
+    <section class="page active" id="page-home">
+      <div class="hero" id="hero">
+        <img id="heroImg" src="images/cubes.jpg" alt=""/>
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <span class="hero-kicker" id="heroKicker">★ Destaque da semana · Estratégia</span>
+          <h2 id="heroTitle">Mindustry</h2>
+          <p id="heroDesc">Automatize sua fábrica, defenda sua base e conquiste planetas inteiros — com código-fonte aberto para você estudar e modificar.</p>
+          <div class="hero-meta" id="heroMeta"></div>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="heroDownload"><svg class="ic"><use href="#i-download"/></svg> Baixar grátis</button>
+            <button class="btn btn-ghost" id="heroDetails">Ver detalhes &amp; código</button>
+          </div>
+        </div>
+        <div class="hero-dots" id="heroDots"></div>
+        <div class="hero-thumbs" id="heroThumbs"></div>
+      </div>
+
+      <div class="strip">
+        <span><svg class="ic sm"><use href="#i-sprout"/></svg> <b>100% Open Source</b> MIT · GPL · CC</span>
+        <span><svg class="ic sm"><use href="#i-download"/></svg> <b>Sem DRM</b> baixe e jogue offline</span>
+        <span><svg class="ic sm"><use href="#i-puzzle"/></svg> <b>Mods livres</b> edite tudo</span>
+        <span><svg class="ic sm"><use href="#i-tag"/></svg> <b>Grátis para sempre</b></span>
+      </div>
+
+      <div class="section-head">
+        <div><h3>Em alta esta semana</h3><p>Mais baixados pela comunidade</p></div>
+        <button class="link-btn" data-goto="games">Ver todos →</button>
+      </div>
+      <div class="row-scroll" id="trendingRow"></div>
+
+      <div class="section-head">
+        <div><h3>Categorias</h3><p>Encontre seu próximo projeto</p></div>
+      </div>
+      <div class="cat-row" id="catRow"></div>
+
+      <div class="section-head">
+        <div><h3>Projetos grandes</h3><p>MMORPGs, RTS e mundos completos — código aberto de verdade</p></div>
+        <button class="link-btn" data-goto="games" data-cat="RPG & MMORPG">RPGs →</button>
+      </div>
+      <div class="grid grid-big" id="bigGrid"></div>
+
+      <div class="cta-banner">
+        <img src="images/pillars.jpg" alt=""/>
+        <div>
+          <span class="hero-kicker light">Para criadores</span>
+          <h3>Fez um mod? Um jogo? Um engine?</h3>
+          <p>Publique seu projeto open source na Broto em segundos. Quem baixar poderá jogar, editar o código e criar mods em cima da sua obra.</p>
+          <button class="btn btn-white" data-goto="create"><svg class="ic"><use href="#i-plus"/></svg> Publicar meu projeto</button>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div><h3>Pequenos &amp; leves</h3><p>Gemas indie abaixo de 60 MB para rodar em qualquer PC</p></div>
+        <button class="link-btn" data-goto="games" data-cat="Leves">Leves →</button>
+      </div>
+      <div class="grid" id="smallGrid"></div>
+    </section>
+
+    <!-- ============ JOGOS ============ -->
+    <section class="page" id="page-games">
+      <div class="page-head">
+        <span class="hero-kicker"><svg class="ic sm"><use href="#i-gamepad"/></svg> Loja de jogos</span>
+        <h2>Jogos Open Source</h2>
+        <p>De MMORPGs como OpenRSC (estilo RuneScape clássico) a joguinhos de 2 MB. Baixe o jogo <b>e</b> o código-fonte.</p>
+      </div>
+      <div class="toolbar">
+        <div class="pills" id="gameCats"></div>
+        <select id="sortSelect" class="select">
+          <option value="downloads">Mais baixados</option>
+          <option value="rating">Melhor avaliados</option>
+          <option value="sizeAsc">Menor tamanho</option>
+          <option value="name">A – Z</option>
+        </select>
+      </div>
+      <p class="result-count" id="gamesCount"></p>
+      <div class="grid" id="gamesGrid"></div>
+      <div class="empty hidden" id="gamesEmpty">Nenhum jogo encontrado.<br/><small>Tente outra busca ou categoria.</small></div>
+    </section>
+
+    <!-- ============ APPS ============ -->
+    <section class="page" id="page-apps">
+      <div class="page-head">
+        <span class="hero-kicker"><svg class="ic sm"><use href="#i-apps"/></svg> Ferramentas</span>
+        <h2>Apps &amp; Criadores</h2>
+        <p>Engines, editores e ferramentas gratuitas e abertas para você criar seus próprios jogos e mods.</p>
+      </div>
+      <div class="grid" id="appsGrid"></div>
+    </section>
+
+    <!-- ============ MODS ============ -->
+    <section class="page" id="page-mods">
+      <div class="page-head">
+        <span class="hero-kicker"><svg class="ic sm"><use href="#i-puzzle"/></svg> Comunidade</span>
+        <h2>Mods da Comunidade</h2>
+        <p>Instale com 1 clique: o mod entra na sua Biblioteca e pode ser ativado no jogo.</p>
+      </div>
+      <div class="grid" id="modsGrid"></div>
+    </section>
+
+    <!-- ============ BIBLIOTECA ============ -->
+    <section class="page" id="page-library">
+      <div class="page-head">
+        <span class="hero-kicker"><svg class="ic sm"><use href="#i-download"/></svg> Sua coleção</span>
+        <h2>Biblioteca</h2>
+        <p>Tudo que você baixou. Clique em <b>Jogar</b> para abrir — no app .exe ele abre o jogo baixado.</p>
+      </div>
+      <div id="libraryWrap">
+        <div class="empty big" id="libraryEmpty">
+          <div class="empty-sprout"><img class="empty-sprout-img" src="images/sprout.png" alt=""/></div>
+          <h3>Sua biblioteca está vazia</h3>
+          <p>Baixe um jogo open source e ele brotará aqui.</p>
+          <button class="btn btn-primary" data-goto="games">Explorar jogos</button>
+        </div>
+        <div class="grid hidden" id="libraryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ ATUALIZAÇÕES ============ -->
+    <section class="page" id="page-updates">
+      <div class="page-head">
+        <span class="hero-kicker"><svg class="ic sm"><use href="#i-refresh"/></svg> Novidades</span>
+        <h2>Atualizações &amp; Updates</h2>
+        <p>Acompanhe as novas versões da Broto e dos jogos da sua biblioteca.</p>
+      </div>
+
+      <div class="update-hero">
+        <img src="images/gears.jpg" alt=""/>
+        <div class="update-hero-body">
+          <div>
+            <span class="pill-tag">Broto v1.5.1 disponível</span>
+            <h3>Abre rápido, roda liso</h3>
+            <p>Otimização para PC fraco: abertura mais rápida, páginas montadas sob demanda e pacote menor — sem remover nenhuma função.</p>
+          </div>
+          <div class="update-actions">
+            <button class="btn btn-primary" id="checkUpdateBtn"><svg class="ic"><use href="#i-refresh"/></svg> Verificar atualizações</button>
+            <div class="upd-bar hidden" id="updBar"><span id="updFill"></span></div>
+            <p class="upd-status" id="updStatus"></p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-head">Registro de mudanças</h3>
+      <div class="timeline" id="updatesList"></div>
+    </section>
+
+    <!-- ============ PUBLICAR ============ -->
+    <section class="page" id="page-create">
+      <div class="page-head">
+        <span class="hero-kicker"><svg class="ic sm"><use href="#i-plus"/></svg> Criadores</span>
+        <h2>Publicar projeto Open Source</h2>
+        <p>Preencha abaixo e seu jogo aparece na loja na hora (nesta demo, salvo localmente no seu PC).</p>
+      </div>
+      <form class="create-form" id="createForm">
+        <label>Nome do jogo / app *
+          <input required id="fTitle" placeholder="Ex: Brotinho Adventures" maxlength="48"/>
+        </label>
+        <label>Categoria
+          <select id="fCat">
+            <option>RPG & MMORPG</option><option>Estratégia</option><option>Plataforma</option>
+            <option>Corrida</option><option>FPS & Ação</option><option>Simulação</option><option>Puzzle</option><option>Apps & Ferramentas</option>
+          </select>
+        </label>
+        <label>Licença
+          <select id="fLicense"><option>MIT</option><option>GPL-3.0</option><option>GPL-2.0</option><option>Apache-2.0</option><option>CC BY-SA</option></select>
+        </label>
+        <label>Tamanho (MB)
+          <input id="fSize" type="number" min="1" max="9999" value="25"/>
+        </label>
+        <label class="wide">Descrição curta *
+          <textarea required id="fDesc" rows="3" placeholder="Conte o que é o jogo, o que dá pra editar e criar de mods…"></textarea>
+        </label>
+        <div class="wide">
+          <span class="field-label">Capa (imagens da Broto)</span>
+          <div class="cover-picker" id="coverPicker"></div>
+        </div>
+        <div class="wide form-foot">
+          <label class="check"><input type="checkbox" checked/> Meu projeto é open source e pode ser modificado</label>
+          <button class="btn btn-primary big" type="submit"><svg class="ic"><use href="#i-check"/></svg> Publicar na Broto</button>
+        </div>
+      </form>
+    </section>
+
+    <footer class="footer">
+      <span><svg class="ic sm"><use href="#i-sprout"/></svg> <b>broto.</b> — loja open source feita pela comunidade</span>
+      <span>Código aberto · Sem DRM · Verde &amp; Branco</span>
+    </footer>
+  </main>
+</div>
+
+<!-- ===== MODAL DE DETALHES ===== -->
+<div id="detailModal" class="modal hidden">
+  <div class="modal-backdrop" data-close-detail></div>
+  <div class="modal-card">
+    <button class="modal-x" data-close-detail><svg class="ic sm"><use href="#i-x"/></svg></button>
+    <div class="modal-hero">
+      <img id="dImg" src="" alt=""/>
+      <div class="modal-hero-shade"></div>
+      <div class="modal-hero-text">
+        <span class="pill-tag" id="dCat"></span>
+        <h2 id="dTitle"></h2>
+        <p id="dMeta"></p>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-main">
+        <p id="dDesc" class="lead"></p>
+        <h4>O que você pode fazer</h4>
+        <ul id="dFeatures" class="features"></ul>
+        <h4>Capturas</h4>
+        <div class="shots" id="dShots"></div>
+      </div>
+      <aside class="modal-side">
+        <button class="btn btn-primary wide-btn" id="dDownload"><svg class="ic"><use href="#i-download"/></svg> Baixar grátis</button>
+        <a class="btn btn-outline wide-btn" id="dRepo" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-code"/></svg> Ver código-fonte</a>
+        <button class="btn btn-outline wide-btn" id="dModBtn"><svg class="ic"><use href="#i-puzzle"/></svg> Ver mods deste jogo</button>
+        <dl class="specs" id="dSpecs"></dl>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL CONFIG ===== -->
+<div id="settingsModal" class="modal hidden small">
+  <div class="modal-backdrop" data-close-settings></div>
+  <div class="modal-card mini">
+    <button class="modal-x" data-close-settings><svg class="ic sm"><use href="#i-x"/></svg></button>
+    <h3><svg class="ic"><use href="#i-sliders"/></svg> Configurações</h3>
+    <div class="set-group">
+      <span class="set-label">Tema da loja</span>
+      <div class="seg">
+        <button type="button" data-set-theme="original">Original</button>
+        <button type="button" data-set-theme="white">Todo branco</button>
+        <button type="button" data-set-theme="night">Noite</button>
+      </div>
+    </div>
+    <div class="set-group">
+      <span class="set-label">Densidade da grade</span>
+      <div class="seg">
+        <button type="button" data-set-density="comfortable">Confortável</button>
+        <button type="button" data-set-density="compact">Compacta</button>
+      </div>
+    </div>
+    <label class="set-row"><span>Animações suaves</span><input type="checkbox" id="setAnim" checked/></label>
+    <label class="set-row"><span>Banner em destaque (girar)</span><input type="checkbox" id="setBanner" checked/></label>
+    <label class="set-row"><span>Tela de carregamento ao abrir</span><input type="checkbox" id="setSplash" checked/></label>
+    <label class="set-row"><span>Notificações</span><input type="checkbox" id="setNotif" checked/></label>
+    <label class="set-row"><span>Confirmar ao remover da biblioteca</span><input type="checkbox" id="setConfirm" checked/></label>
+    <label class="set-row col"><span>Pasta de downloads</span><input id="setFolder" value="C:\Broto\Jogos"/></label>
+    <div class="set-foot">
+      <button class="btn btn-outline" id="resetSettings" type="button">Restaurar padrões</button>
+    </div>
+    <p class="tiny">As configurações ficam salvas no seu PC. No app .exe o tema muda a aparência na hora.</p>
+  </div>
+</div>
+
+<!-- ===== GERENCIADOR DE DOWNLOADS (estilo Steam) ===== -->
+<div id="downloadDock" class="dock hidden">
+  <div class="dock-head">
+    <strong><svg class="ic sm"><use href="#i-download"/></svg> Downloads</strong>
+    <span id="dockSummary">—</span>
+    <button class="icon-btn light" id="dockToggle"><svg class="ic sm"><use href="#i-chev"/></svg></button>
+  </div>
+  <div class="dock-list" id="dockList"></div>
+</div>
+
+<div id="toasts"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

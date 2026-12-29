@@ -1,0 +1,47 @@
+{
+  "name": "broto",
+  "version": "1.5.1",
+  "description": "Broto — Loja open source de jogos e apps. Baixe, edite e crie mods. Estilo itch.io, verde e branco, minimalista.",
+  "main": "main.js",
+  "author": "Comunidade Broto",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win portable --x64",
+    "build:win:nsis": "electron-builder --win nsis --x64",
+    "build:linux": "electron-builder --linux AppImage --x64",
+    "pack:win": "electron-packager . Broto --platform=win32 --arch=x64 --out=dist-pack --overwrite --app-version=1.5.1 --app-bundle-id=br.com.broto.app --icon=icon.png"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3",
+    "electron-packager": "^17.1.2"
+  },
+  "build": {
+    "appId": "br.com.broto.app",
+    "productName": "Broto",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "css/**/*",
+      "js/**/*",
+      "images/**/*",
+      "icon.png",
+      "icon-256.png",
+      "icon.svg",
+      "icon.ico"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "icon.png"
+    },
+    "portable": {
+      "artifactName": "Broto.exe"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "icon.png"
+    }
+  }
+}
