@@ -4,6 +4,12 @@ Todas as atualizações da loja **Broto** (jogos & apps open source), da mais re
 
 ---
 
+## v1.7.0 — Abas de jogo, barra que segue você & brotinho nascendo · 29 dez 2026
+- **Barra superior grudada:** a barra de busca agora acompanha a rolagem (com sombra suave ao rolar), no estilo da navegação fixa da Steam.
+- **Jogos em abas novas estilo navegador:** abrir um jogo cria uma aba no topo (dá pra abrir vários, trocar entre eles, fechar com o × e voltar com o botão Voltar). A página do jogo tem hero, preço GRÁTIS com selo −100%, requisitos e capturas clicáveis com zoom (lightbox).
+- **Abertura nova:** fundo transparente só com o brotinho nascendo — a terra se forma, o caule cresce, as folhas se abrem com física elástica, as veinhas se desenham e partículas sobem, junto da barra de carregamento com brilho.
+- **Reflexos e animações:** varredura de brilho nos cards e botões ao passar o mouse, zoom lento no banner do jogo, abas e página entrando com movimento.
+
 ## v1.6.0 — Visual Steam de verdade · 29 dez 2026
 - O tema **Original** foi refeito para ficar o mais parecido possível com a Steam: fundo escuro azul-petróleo em gradiente (`#171a21`/`#1b2838`), textos em `#c7d5e0`, busca escura estilo Steam, aba selecionada em azul (`#66c0f4`) e botões verdes no estilo dos botões de download da Steam.
 - Hero em formato de carrossel de destaque, cápsulas de jogo com selo verde de desconto (`-100%`-style), coração de wishlist no canto da cápsula e títulos de seção em caixa-alta com filete azul.

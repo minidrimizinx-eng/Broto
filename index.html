@@ -42,6 +42,7 @@
 <symbol id="i-restore" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="11" height="11"/><path d="M5 16V5h11"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"><path d="M20 13.2A8.5 8.5 0 1 1 10.8 4 6.8 6.8 0 0 0 20 13.2z"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M15 5l-7 7 7 7"/></symbol>
 </defs>
 </svg>
 
@@ -50,7 +51,22 @@
   <div class="splash-bg"></div>
   <div class="splash-card">
     <div class="sprout-wrap">
-      <img class="sprout-img" src="images/sprout.png" alt="Broto"/>
+      <svg class="sprout-svg" viewBox="0 0 512 512" aria-label="Broto nascendo">
+        <defs><linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#82c656"/><stop offset="1" stop-color="#4f9c2e"/></linearGradient></defs>
+        <path class="soil" d="M98 408 C112 364 166 344 206 362 C228 334 292 334 314 362 C356 344 408 368 418 408 C424 434 398 446 257 446 C116 446 92 434 98 408 Z" fill="#8a5a33"/>
+        <ellipse class="soil-dot" cx="160" cy="410" rx="13" ry="8" fill="#6e4525"/>
+        <ellipse class="soil-dot d2" cx="206" cy="424" rx="9" ry="6" fill="#6e4525"/>
+        <ellipse class="soil-dot d3" cx="332" cy="414" rx="14" ry="9" fill="#6e4525"/>
+        <path class="stem" d="M256 398 C250 345 253 300 257 256" fill="none" stroke="#63b13c" stroke-width="22" stroke-linecap="round"/>
+        <path class="leaf leaf-l" d="M258 260 C185 272 100 238 60 158 C64 116 128 88 190 106 C252 124 276 185 258 260 Z" fill="url(#leafGrad)"/>
+        <path class="leaf leaf-r" d="M260 260 C266 188 318 130 388 122 C428 118 454 136 452 160 C442 228 358 274 260 260 Z" fill="url(#leafGrad)"/>
+        <path class="vein" pathLength="100" d="M118 162 C158 150 206 172 238 216"/>
+        <path class="vein vein-r" pathLength="100" d="M302 208 C332 176 368 160 402 156"/>
+      </svg>
+      <span class="spark" style="left:18%;top:38%;animation-delay:.9s"></span>
+      <span class="spark" style="left:82%;top:32%;animation-delay:1.3s"></span>
+      <span class="spark" style="left:64%;top:16%;animation-delay:1.7s"></span>
+      <span class="spark" style="left:32%;top:14%;animation-delay:2s"></span>
     </div>
     <h1 class="splash-logo">broto<span>.</span></h1>
     <p class="splash-tag">jogos &amp; apps open source · baixe, edite, crie mods</p>
@@ -58,7 +74,7 @@
     <div class="splash-meta"><span id="splashStatus">Semeando arquivos…</span><span id="splashPct">0%</span></div>
     <p class="splash-tip" id="splashTip">Dica: todo jogo aqui tem código aberto. Baixe e modifique à vontade.</p>
   </div>
-  <p class="splash-foot">BROTO v1.6.0 · FEITO COM CÓDIGO ABERTO</p>
+  <p class="splash-foot">BROTO v1.7.0 · FEITO COM CÓDIGO ABERTO</p>
 </div>
 
 <!-- ===== APP SHELL ===== -->
@@ -94,11 +110,12 @@
       <div><strong>Visitante</strong><small>conta local · offline ok</small></div>
       <button class="icon-btn" id="settingsBtn" title="Configurações"><svg class="ic"><use href="#i-sliders"/></svg></button>
     </div>
-    <p class="side-foot">Broto v1.6.0 · verde por natureza</p>
+    <p class="side-foot">Broto v1.7.0 · verde por natureza</p>
   </aside>
 
   <!-- MAIN -->
   <main class="main">
+    <div class="topwrap" id="topWrap">
     <header class="topbar">
       <span class="crumb" id="tbPage">descobrir</span>
       <div class="searchbox">
@@ -122,6 +139,8 @@
         </div>
       </div>
     </header>
+    <div class="tabstrip" id="tabStrip"></div>
+    </div>
 
     <!-- ============ HOME / DESCOBRIR ============ -->
     <section class="page active" id="page-home">
@@ -254,8 +273,8 @@
         <img src="images/gears.jpg" alt=""/>
         <div class="update-hero-body">
           <div>
-            <span class="pill-tag">Broto v1.6.0 disponível</span>
-            <h3>Visual Steam de verdade</h3>
+            <span class="pill-tag">Broto v1.7.0 disponível</span>
+            <h3>Abas de jogo, barra que segue você</h3>
             <p>Tema Original refeito no visual da Steam: fundo escuro azulado, cápsulas de jogo com selo verde de desconto, botões verdes e aba selecionada em azul. Branco e Noite continuam disponíveis.</p>
           </div>
           <div class="update-actions">
@@ -305,6 +324,37 @@
           <button class="btn btn-primary big" type="submit"><svg class="ic"><use href="#i-check"/></svg> Publicar na Broto</button>
         </div>
       </form>
+    </section>
+
+    <!-- ============ PAGINA DO JOGO (aba estilo navegador) ============ -->
+    <section class="page" id="page-game">
+      <button class="btn btn-outline gback" id="gameBack"><svg class="ic sm"><use href="#i-back"/></svg> Voltar</button>
+      <div class="modal-hero game-hero">
+        <img id="gImg" src="" alt=""/>
+        <div class="modal-hero-shade"></div>
+        <div class="modal-hero-text">
+          <span class="pill-tag" id="gCat"></span>
+          <h2 id="gTitle"></h2>
+          <p id="gMeta"></p>
+        </div>
+      </div>
+      <div class="modal-body game-body">
+        <div class="modal-main">
+          <p id="gDesc" class="lead"></p>
+          <h4>O que você pode fazer</h4>
+          <ul id="gFeatures" class="features"></ul>
+          <h4>Capturas</h4>
+          <div class="shots" id="gShots"></div>
+        </div>
+        <aside class="modal-side">
+          <div class="g-price"><span class="disc-pill">-100%</span><span class="g-free">GRÁTIS</span></div>
+          <button class="btn btn-primary wide-btn" id="gDownload"><svg class="ic"><use href="#i-download"/></svg> Baixar grátis</button>
+          <a class="btn btn-outline wide-btn" id="gRepo" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-code"/></svg> Ver código-fonte</a>
+          <button class="btn btn-outline wide-btn" id="gWish"><svg class="ic"><use href="#i-heart"/></svg> Favoritar</button>
+          <button class="btn btn-outline wide-btn" id="gMods"><svg class="ic"><use href="#i-puzzle"/></svg> Ver mods deste jogo</button>
+          <dl class="specs" id="gSpecs"></dl>
+        </aside>
+      </div>
     </section>
 
     <footer class="footer">
@@ -379,6 +429,8 @@
     <p class="tiny">As configurações ficam salvas no seu PC. No app .exe o tema muda a aparência na hora.</p>
   </div>
 </div>
+
+<div id="lightbox" class="lightbox hidden"><img id="lightboxImg" alt="Captura ampliada"/></div>
 
 <!-- ===== GERENCIADOR DE DOWNLOADS (estilo Steam) ===== -->
 <div id="downloadDock" class="dock hidden">

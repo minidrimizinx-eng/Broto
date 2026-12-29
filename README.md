@@ -4,7 +4,7 @@
 
 Loja estilo itch.io + Steam, verde & branco, quadrada e minimalista, para **jogos e apps 100% open source**: baixe, jogue, edite o código-fonte e crie mods. Sem DRM, grátis para sempre.
 
-> **Versão atual: v1.6.0** — veja o [CHANGELOG.md](CHANGELOG.md) com todas as atualizações e updates.
+> **Versão atual: v1.7.0** — veja o [CHANGELOG.md](CHANGELOG.md) com todas as atualizações e updates.
 
 ## 🎨 Temas
 - **Original (estilo Steam)** — visual escuro da Steam: fundo azul-petróleo, busca escura, cápsulas com selo verde de desconto e botões verdes
@@ -70,6 +70,7 @@ CHANGELOG.md        # todas as atualizações e updates
 ```
 
 ## 📋 Últimas atualizações
+- **v1.7.0** — Barra superior que acompanha a rolagem, jogos em abas estilo navegador, brotinho nascendo na abertura e reflexos/animações
 - **v1.6.0** — Visual Steam de verdade no tema Original (fundo escuro, cápsulas com desconto, botões verdes)
 - **v1.5.2** — Correção crítica: app não abria por falta do `ffmpeg.dll` (restaurado) + aviso visível se falhar
 - **v1.5.1** — Abre mais rápido e leve: splash menor, render sob demanda, decode assíncrono de imagens

@@ -243,6 +243,7 @@ function renderLibrary(){
 }
 function renderUpdates(){
   const U = [
+    ["Broto v1.7.0 — Abas de jogo & brotinho nascendo","Hoje","A barra superior agora acompanha a rolagem (com sombra ao rolar), os jogos abrem em abas novas estilo navegador com botão voltar, e a abertura mostra o brotinho nascendo sobre fundo transparente — terra, caule, folhas e veinhas — junto da barra de carregamento. Reflexos e animações novos em cards, botões e capturas.",["App Broto","Abas","Animação"]],
     ["Broto v1.6.0 — Visual Steam de verdade","Hoje","O tema Original foi refeito no visual da Steam: fundo escuro azul-petróleo, barra de busca escura estilo Steam, destaque em carrossel com botões verdes, cápsulas de jogo com selo verde-limão e título em fonte leve. Os temas Todo Branco e Noite continuam nos ícones do topo.",["App Broto","Visual","Steam"]],
     ["Broto v1.5.2 — Correção: app não abria","Hoje","A v1.5.1 removeu o ffmpeg.dll, que o Chromium exige já na inicialização, e o Broto nem abria. Restaurado o ffmpeg.dll (e os demais DLLs de runtime) e o launcher agora mostra um aviso na tela se a abertura falhar, em vez de fechar em silêncio.",["App Broto","Correção","Crítico"]],
     ["Broto v1.5.1 — Abre rápido & leve","Hoje","Otimização de desempenho para PCs fracos: splash mais curta, páginas montadas só quando você abre, imagens com decode assíncrono e seções fora da tela que não custam CPU. Pacote menor, sem tirar nada que você usa.",["App Broto","Performance","Leve"]],
@@ -288,7 +289,7 @@ function showHero(i){
 setInterval(()=>{ if(bannerOn && currentPage==="home" && !document.hidden) showHero((heroIndex+1)%FEATURED.length); }, 6500);
 
 /* ================= NAVEGAÇÃO ================= */
-const PAGE_LABELS = {home:"descobrir", games:"jogos", apps:"apps & ferramentas", mods:"mods", library:"biblioteca", updates:"atualizações", create:"publicar projeto"};
+const PAGE_LABELS = {game:"jogo", home:"descobrir", games:"jogos", apps:"apps & ferramentas", mods:"mods", library:"biblioteca", updates:"atualizações", create:"publicar projeto"};
 const lazyRendered = {apps:false, mods:false, updates:false, cover:false};
 function switchPage(page, cat){
   currentPage = page;
@@ -303,6 +304,62 @@ function switchPage(page, cat){
   if(page==="updates" && !lazyRendered.updates){ renderUpdates(); lazyRendered.updates=true; }
   if(page==="create" && !lazyRendered.cover){ renderCoverPicker(); lazyRendered.cover=true; }
   window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ===== Abas de jogo estilo navegador ===== */
+let gameTabs = [], activeGameTab = null, lastPageBeforeGame = "home";
+function renderGameTabs(){
+  const strip = $("#tabStrip"); if(!strip) return;
+  strip.classList.toggle("show", gameTabs.length>0);
+  strip.innerHTML = gameTabs.map(id=>{
+    const it=byId(id); if(!it) return "";
+    return `<div class="gametab ${id===activeGameTab?'active':''}" data-gametab="${id}"><img src="${IMG[it.img]}" style="object-position:${it.pos||'50% 50%'}" alt=""/><span>${it.title}</span><button class="tab-x" data-closetab="${id}" title="Fechar aba"><svg class="ic xs"><use href="#i-x"/></svg></button></div>`;
+  }).join("");
+}
+function updateGameButtons(){
+  const it=byId(activeGameTab); if(!it) return;
+  const dl=$("#gDownload"); dl.dataset.download=it.id;
+  dl.innerHTML = library.has(it.id) ? '<svg class="ic"><use href="#i-check"/></svg> Na biblioteca' : '<svg class="ic"><use href="#i-download"/></svg> Baixar grátis';
+  const w=wishlist.has(it.id);
+  const gw=$("#gWish"); gw.classList.toggle("on", w);
+  gw.innerHTML='<svg class="ic"><use href="#i-heart"/></svg> '+(w?"Favoritado":"Favoritar");
+}
+function fillGamePage(it){
+  if(!it) return;
+  activeGameTab=it.id;
+  $("#gImg").src=IMG[it.img]; $("#gImg").style.objectPosition=it.pos||"50% 50%";
+  $("#gCat").textContent=(it.type==="mod"?"MOD para "+(it.forGame||""):it.type==="app"?"APP / FERRAMENTA":"JOGO")+" · "+it.cat;
+  $("#gTitle").textContent=it.title;
+  $("#gMeta").textContent=`★ ${it.rating.toFixed(1)} · ${fmtDL(it.downloads)} downloads · ${it.license}`;
+  $("#gDesc").textContent=it.desc;
+  $("#gFeatures").innerHTML=it.features.map(f=>`<li>${f}</li>`).join("");
+  const shots=[it.img, ...IMG_LIST.filter(k=>IMG[k]!==IMG[it.img])].slice(0,3);
+  $("#gShots").innerHTML=shots.map(sh=>`<img src="${sh}" data-shot="1" alt="Captura de ${it.title}"/>`).join("");
+  $("#gRepo").href=it.repo;
+  $("#gSpecs").innerHTML=[["Licença",it.license],["Tamanho",fmtSize(it.size)],["Categoria",it.cat],["Linguagem",it.lang],["Downloads",fmtDL(it.downloads)],["Avaliação","★ "+it.rating.toFixed(1)],["Plataforma","Windows · Linux · macOS"]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+  updateGameButtons();
+  const tb=$("#tbPage"); if(tb) tb.textContent=it.title.toLowerCase();
+}
+function openGameTab(id){
+  const it=byId(id); if(!it) return;
+  if(currentPage!=="game") lastPageBeforeGame=currentPage;
+  if(!gameTabs.includes(id)) gameTabs.push(id);
+  activeGameTab=id;
+  switchPage("game");
+  fillGamePage(it);
+  renderGameTabs();
+}
+function closeGameTab(id){
+  const wasActive = activeGameTab===id;
+  gameTabs=gameTabs.filter(t=>t!==id);
+  if(wasActive){
+    activeGameTab = gameTabs.length ? gameTabs[gameTabs.length-1] : null;
+    if(currentPage==="game"){
+      if(activeGameTab){ switchPage("game"); fillGamePage(byId(activeGameTab)); }
+      else switchPage(lastPageBeforeGame||"home");
+    }
+  }
+  renderGameTabs();
 }
 
 /* ================= DETALHES ================= */
@@ -382,6 +439,7 @@ function refreshAllButtons(){
   if(currentPage==="games") renderGames();
   if(lazyRendered.apps) renderApps();
   if(lazyRendered.mods) renderMods();
+  if(currentPage==="game" && activeGameTab) updateGameButtons();
   renderLibrary();
   if(currentDetailId) openDetailSilent(currentDetailId);
   showHero(heroIndex);
@@ -404,6 +462,9 @@ document.addEventListener("click", e=>{
   const cancelBtn = e.target.closest("[data-canceldl]");
   const closeDl = e.target.closest("[data-closedl]");
   const play = e.target.closest("[data-play]");
+  const closetab = e.target.closest("[data-closetab]");
+  const gametab = e.target.closest("[data-gametab]");
+  const shot = e.target.closest("[data-shot]");
   const uninstall = e.target.closest("[data-uninstall]");
 
   if(wish){
@@ -413,6 +474,9 @@ document.addEventListener("click", e=>{
     else{ wishlist.add(id); wish.classList.add("on"); toast(`<b>${it.title}</b> salvo nos favoritos!`); }
     saveState(); return;
   }
+  if(closetab){ e.stopPropagation(); closeGameTab(closetab.dataset.closetab); return; }
+  if(shot){ $("#lightboxImg").src=shot.src; $("#lightbox").classList.remove("hidden"); return; }
+  if(gametab){ activeGameTab=gametab.dataset.gametab; switchPage("game"); fillGamePage(byId(activeGameTab)); renderGameTabs(); return; }
   if(code){ e.stopPropagation(); window.open(byId(code.dataset.code).repo,"_blank"); return; }
   if(dl){ e.stopPropagation(); startDownload(dl.dataset.download); return; }
   if(pauseBtn){ const d=downloads[pauseBtn.dataset.pausedl]; if(d){d.paused=!d.paused; renderDock();} return; }
@@ -432,13 +496,21 @@ document.addEventListener("click", e=>{
   if(catgo){ currentCat=catgo.dataset.catgo; switchPage("games"); return; }
   if(goto){ switchPage(goto.dataset.goto, goto.dataset.cat||undefined); return; }
   if(heroBtn){ showHero(+heroBtn.dataset.hero); return; }
-  if(open){ openDetail(open.dataset.open); return; }
+  if(open){ openGameTab(open.dataset.open); return; }
 });
 $$(".nav-item").forEach(n=>n.addEventListener("click",()=>switchPage(n.dataset.page)));
 $$("[data-close-detail]").forEach(el=>el.addEventListener("click",closeDetail));
 $$("[data-close-settings]").forEach(el=>el.addEventListener("click",()=>$("#settingsModal").classList.add("hidden")));
 $("#settingsBtn").addEventListener("click",()=>$("#settingsModal").classList.remove("hidden"));
 $("#dModBtn").addEventListener("click",()=>{ closeDetail(); switchPage("mods"); toast("Estes são os mods mais populares da comunidade!"); });
+$("#gameBack").addEventListener("click",()=>{ if(activeGameTab) closeGameTab(activeGameTab); });
+$("#gMods").addEventListener("click",()=>{ switchPage("mods"); const it=byId(activeGameTab); if(it) toast("Mods para "+it.title); });
+$("#gWish").addEventListener("click",()=>{
+  const it=byId(activeGameTab); if(!it) return;
+  if(wishlist.has(it.id)){ wishlist.delete(it.id); } else { wishlist.add(it.id); toast(`<b>${it.title}</b> salvo nos favoritos!`); }
+  saveState(); updateGameButtons();
+});
+$("#lightbox").addEventListener("click",()=>$("#lightbox").classList.add("hidden"));
 $("#topUpdatesBtn").addEventListener("click",()=>switchPage("updates"));
 $("#topLibBtn").addEventListener("click",()=>switchPage("library"));
 $("#dockToggle").addEventListener("click",()=>$("#downloadDock").classList.toggle("closed"));
@@ -456,7 +528,7 @@ $("#globalSearch").addEventListener("input",()=>{
 });
 document.addEventListener("keydown",e=>{
   if(e.key==="/" && document.activeElement.tagName!=="INPUT" && document.activeElement.tagName!=="TEXTAREA"){ e.preventDefault(); $("#globalSearch").focus(); }
-  if(e.key==="Escape"){ closeDetail(); $("#settingsModal").classList.add("hidden"); }
+  if(e.key==="Escape"){ $("#lightbox").classList.add("hidden"); closeDetail(); $("#settingsModal").classList.add("hidden"); }
 });
 /* configuracoes: tema, densidade e opcoes */
 function applyTheme(t){
@@ -545,7 +617,7 @@ function runSplash(){
   let p=0, ti=0;
   const tipIv=setInterval(()=>{ ti=(ti+1)%tips.length; tip.textContent=tips[ti]; },1100);
   const iv=setInterval(()=>{
-    p+=Math.random()*14+9;
+    p+=Math.random()*5+4;
     if(p>100)p=100;
     fill.style.width=p+"%"; pct.textContent=Math.floor(p)+"%";
     st.textContent=statuses[Math.min(statuses.length-1,Math.floor(p/26))];
@@ -579,6 +651,7 @@ if(window.brotoDesktop){
 
 /* ================= INIT ================= */
 applySettings();
+window.addEventListener("scroll",()=>{ const tw=document.getElementById("topWrap"); if(tw) tw.classList.toggle("scrolled", window.scrollY>8); }, {passive:true});
 renderHome(); renderLibrary(); showHero(0);
 /* resto da home so monta quando o usuario comeca a descer a pagina */
 if("IntersectionObserver" in window){
