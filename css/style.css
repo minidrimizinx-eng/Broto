@@ -424,3 +424,95 @@ body[data-theme="night"] .tl-tags span{color:#a9e8bd}
 body[data-theme="night"] .btn-code{color:var(--green-bright)!important}
 body[data-theme="night"] .uninstall-btn{color:#ff9a93}
 body[data-theme="night"] .theme-switch button.on,body[data-theme="night"] .seg button.on{background:var(--green-bright);border-color:var(--green-bright);color:#04150a}
+
+/* ============================================================
+   TEMA ORIGINAL = ESTILO STEAM (desktop + loja)
+   ============================================================ */
+body[data-theme="original"]{
+  --bg:#171a21; --card:#1f2a38; --ink:#e8eef4; --muted:#8f98a3;
+  --line:#2b3544; --line2:#39465a; --hover:#26364a;
+  --green:#75b022; --green-bright:#beee11; --green-dark:#1b2838;
+  background-color:#171a21;
+  background-image:radial-gradient(1200px 520px at 50% -120px, rgba(42,71,94,.55), rgba(23,26,33,0) 70%),linear-gradient(180deg,#1b2838 0%,#171a21 360px);
+  background-attachment:fixed;
+}
+body[data-theme="original"] ::selection{background:#66c0f4;color:#171a21}
+body[data-theme="original"] ::-webkit-scrollbar-thumb{background:#3d4b63;border-color:#171a21}
+body[data-theme="original"] :is(.searchbox,.chip-btn,.avatar-btn,.win-btn,.pill,.select,.strip,.cat-chip,.tl-item,.create-form,.modal-card,.dock,.mini-btn,.modal-x,.btn-outline,.empty.big,.theme-switch button,.seg button,.uninstall-btn){background:var(--card)}
+body[data-theme="original"] .create-form input,body[data-theme="original"] .create-form select,body[data-theme="original"] .create-form textarea{background:var(--card);color:var(--ink);border-color:var(--line2)}
+body[data-theme="original"] .set-row input:not([type=checkbox]){background:var(--card);color:var(--ink);border-color:var(--line2)}
+/* barra superior */
+body[data-theme="original"] .topbar{border-bottom:1px solid #2b3544}
+body[data-theme="original"] .crumb{background:#2a475e;color:#fff;padding:10px 16px}
+body[data-theme="original"] .searchbox{background:#2a343f;border-color:#39465a}
+body[data-theme="original"] .searchbox:focus-within{border-color:#66c0f4;box-shadow:inset 0 -3px 0 #66c0f4}
+body[data-theme="original"] .search-ic{color:#66c0f4}
+body[data-theme="original"] .theme-switch button{background:#2a343f;border-color:#39465a;color:#8f98a3}
+body[data-theme="original"] .theme-switch button.on{background:#2a475e;border-color:#2a475e;color:#fff}
+body[data-theme="original"] .chip-btn{background:#2a343f;border-color:#39465a;color:#c7d5e0}
+body[data-theme="original"] .chip-btn:hover{border-color:#66c0f4;color:#66c0f4}
+body[data-theme="original"] .avatar-btn{background:#2a343f;border-color:#39465a}
+body[data-theme="original"] .win-btn{background:#2a343f;border-color:#39465a;color:#c7d5e0}
+body[data-theme="original"] .win-btn:hover{border-color:#66c0f4;color:#fff}
+/* sidebar estilo lista da Steam */
+body[data-theme="original"] .sidebar{background:linear-gradient(180deg,#1b2838,#171a21);border-right:1px solid #2b3544}
+body[data-theme="original"] .nav-item{color:#9aa7b5}
+body[data-theme="original"] .nav-item:hover{background:rgba(255,255,255,.05);color:#fff}
+body[data-theme="original"] .nav-item.active{background:linear-gradient(90deg,#2a475e,#22344a);color:#fff;border-left-color:#66c0f4}
+body[data-theme="original"] .badge{background:#2a343f;color:#c7d5e0}
+body[data-theme="original"] .badge.green{background:#4c6b22;color:#beee11}
+body[data-theme="original"] .nav-item.active .badge{background:#66c0f4;color:#171a21}
+body[data-theme="original"] .side-card{background:rgba(42,71,94,.35);border-color:#39465a}
+body[data-theme="original"] .side-user{background:rgba(0,0,0,.28);border-top-color:#2b3544}
+body[data-theme="original"] .icon-btn{color:#c7d5e0;border-color:#39465a;background:transparent}
+body[data-theme="original"] .side-foot{color:#5d6b7a}
+/* hero/destaque estilo carrossel da Steam */
+body[data-theme="original"] .hero{border-color:#39465a}
+body[data-theme="original"] .hero-shade{background:linear-gradient(90deg,rgba(16,20,26,.94),rgba(16,20,26,.45) 55%,rgba(16,20,26,.05))}
+body[data-theme="original"] .hero-content h2,body[data-theme="original"] .page-head h2{font-weight:300}
+body[data-theme="original"] .tag{background:rgba(42,71,94,.6);border-color:#3d5a76;color:#c7d5e0}
+body[data-theme="original"] .tag.green{background:#4c6b22;border-color:#4c6b22;color:#beee11}
+body[data-theme="original"] .hero-dots button.on{background:#66c0f4}
+body[data-theme="original"] .hero-thumbs img.on{border-color:#66c0f4}
+/* botoes */
+body[data-theme="original"] .btn-primary{background:linear-gradient(180deg,#86b93e,#67951f);border:1px solid #567d1d}
+body[data-theme="original"] .btn-primary:hover{filter:brightness(1.1);background:linear-gradient(180deg,#86b93e,#67951f)}
+body[data-theme="original"] .play-btn{background:linear-gradient(180deg,#86b93e,#67951f);border:1px solid #567d1d}
+body[data-theme="original"] .btn-ghost{background:rgba(42,71,94,.65);border-color:#3d5a76;color:#66c0f4}
+body[data-theme="original"] .btn-outline{color:#66c0f4;border-color:#39465a}
+body[data-theme="original"] .btn-white{color:#171a21}
+body[data-theme="original"] .btn-code{background:#2a475e!important;color:#66c0f4!important;border-color:transparent!important}
+body[data-theme="original"] .btn-code:hover{color:#fff!important}
+body[data-theme="original"] .link-btn{color:#66c0f4}
+body[data-theme="original"] .hero-kicker{background:#2a475e;color:#66c0f4}
+body[data-theme="original"] .hero-kicker.light{background:rgba(42,71,94,.7);border-color:#3d5a76;color:#66c0f4}
+body[data-theme="original"] .pill.on{background:#2a475e;border-color:#2a475e;color:#fff}
+body[data-theme="original"] .seg button.on{background:#2a475e;border-color:#2a475e;color:#fff}
+/* titulos de secao estilo Steam */
+body[data-theme="original"] .section-head,body[data-theme="original"] .sub-head{border-left-color:#66c0f4}
+body[data-theme="original"] .section-head h3,body[data-theme="original"] .sub-head{color:#c7d5e0;font-weight:400}
+body[data-theme="original"] .cat-ic,body[data-theme="original"] .strip span .ic,body[data-theme="original"] .footer .ic{color:#66c0f4}
+/* capsulas de jogo estilo Steam */
+body[data-theme="original"] .card:hover{border-color:#66c0f4}
+body[data-theme="original"] .card-body{border-top-color:transparent;background:linear-gradient(180deg,rgba(0,0,0,.22),transparent)}
+body[data-theme="original"] .free-tag{background:#4c6b22;color:#beee11}
+body[data-theme="original"] .lic-tag{background:rgba(20,32,44,.88);color:#66c0f4;top:auto;bottom:46px;left:10px;right:auto}
+body[data-theme="original"] .size-tag{background:rgba(20,32,44,.88);color:#c7d5e0}
+body[data-theme="original"] .wish-btn{top:10px;bottom:auto;background:rgba(23,26,33,.78);border-color:transparent;color:#66c0f4}
+body[data-theme="original"] .wish-btn:hover{color:#fff;border-color:#66c0f4}
+body[data-theme="original"] .stars{color:#66c0f4}
+/* banners e paineis */
+body[data-theme="original"] .cta-banner::after{background:linear-gradient(90deg,rgba(16,22,30,.94),rgba(16,22,30,.62) 62%,rgba(16,22,30,.1))}
+body[data-theme="original"] .update-hero::after{background:rgba(16,22,30,.9)}
+body[data-theme="original"] .tl-item .when,body[data-theme="original"] .dl-pct{color:#66c0f4}
+body[data-theme="original"] .tl-tags span{color:#66c0f4}
+body[data-theme="original"] .modal-main h4{color:#c7d5e0}
+body[data-theme="original"] .modal-card{border-top-color:#66c0f4}
+body[data-theme="original"] .modal-x:hover{background:#2a475e;color:#fff}
+body[data-theme="original"] .dock{border-top-color:#66c0f4}
+body[data-theme="original"] .dock-head{background:#1b2838}
+body[data-theme="original"] .toast{background:#1b2838;color:#c7d5e0;border-left-color:#66c0f4}
+body[data-theme="original"] .dl-bar{background:#2b3544}
+body[data-theme="original"] .uninstall-btn{color:#ff9a93}
+body[data-theme="original"] .modal-main .lead{color:#aebac7}
+body[data-theme="original"] .specs dt{color:#8f98a3}

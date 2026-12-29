@@ -243,6 +243,7 @@ function renderLibrary(){
 }
 function renderUpdates(){
   const U = [
+    ["Broto v1.6.0 — Visual Steam de verdade","Hoje","O tema Original foi refeito no visual da Steam: fundo escuro azul-petróleo, barra de busca escura estilo Steam, destaque em carrossel com botões verdes, cápsulas de jogo com selo verde-limão e título em fonte leve. Os temas Todo Branco e Noite continuam nos ícones do topo.",["App Broto","Visual","Steam"]],
     ["Broto v1.5.2 — Correção: app não abria","Hoje","A v1.5.1 removeu o ffmpeg.dll, que o Chromium exige já na inicialização, e o Broto nem abria. Restaurado o ffmpeg.dll (e os demais DLLs de runtime) e o launcher agora mostra um aviso na tela se a abertura falhar, em vez de fechar em silêncio.",["App Broto","Correção","Crítico"]],
     ["Broto v1.5.1 — Abre rápido & leve","Hoje","Otimização de desempenho para PCs fracos: splash mais curta, páginas montadas só quando você abre, imagens com decode assíncrono e seções fora da tela que não custam CPU. Pacote menor, sem tirar nada que você usa.",["App Broto","Performance","Leve"]],
     ["Broto v1.5.0 — Temas Branco, Original e Noite","Hoje","Três temas para a loja toda (Todo Branco, Original e Noite) com troca rápida pelos ícones na barra superior, mais configurações: densidade da grade, banner contínuo, confirmação ao remover, pasta de downloads e restaurar padrões.",["App Broto","Temas","Configurações"]],

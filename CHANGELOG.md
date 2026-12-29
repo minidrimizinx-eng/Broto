@@ -4,6 +4,11 @@ Todas as atualizações da loja **Broto** (jogos & apps open source), da mais re
 
 ---
 
+## v1.6.0 — Visual Steam de verdade · 29 dez 2026
+- O tema **Original** foi refeito para ficar o mais parecido possível com a Steam: fundo escuro azul-petróleo em gradiente (`#171a21`/`#1b2838`), textos em `#c7d5e0`, busca escura estilo Steam, aba selecionada em azul (`#66c0f4`) e botões verdes no estilo dos botões de download da Steam.
+- Hero em formato de carrossel de destaque, cápsulas de jogo com selo verde de desconto (`-100%`-style), coração de wishlist no canto da cápsula e títulos de seção em caixa-alta com filete azul.
+- Os temas **Todo Branco** e **Noite** continuam disponíveis pelos ícones na barra superior.
+
 ## v1.5.2 — Correção: app não abria · 29 dez 2026
 - **Correção crítica:** a v1.5.1 removeu o `ffmpeg.dll` do pacote, mas o Chromium/Electron carrega esse DLL já na inicialização — sem ele o app nem abria. Restaurado o `ffmpeg.dll` e, por segurança, também os demais arquivos de runtime (SwiftShader/Vulkan).
 - O launcher portátil agora **mostra um aviso na tela** se a extração ou a abertura falhar, em vez de fechar em silêncio.
